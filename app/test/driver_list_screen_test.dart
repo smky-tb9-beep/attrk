@@ -240,4 +240,12 @@ void main() {
     expect(find.text('Near you'), findsOneWidget);
     expect(find.byType(DriverCard), findsWidgets);
   });
+
+  testWidgets('Urdu keeps sizes and times in reading order', (tester) async {
+    useTallScreen(tester);
+    await open(tester, service: 2, language: 'ur');
+    // Each part is isolated, so "8 ft" and "2 helpers" cannot mix.
+    expect(find.textContaining('\u20688 ft\u2069'), findsOneWidget);
+    expect(find.textContaining('\u20688:00 AM\u2069'), findsOneWidget);
+  });
 }

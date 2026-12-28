@@ -11,8 +11,15 @@ extension Labels on BuildContext {
   String stopName(Stop? s) =>
       s == null ? l10n.unknownStop : (_urdu ? s.nameUr : s.nameEn);
 
-  String time(int minutes) =>
-      TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(this);
+  /// Joins facts into one line. In Urdu each is isolated, or the text engine
+  /// mixes the numbers of neighbours: "8 ft · 2 helpers" became "2 8 · ft".
+  String joinFacts(Iterable<String> facts) => facts.map(_isolate).join(' · ');
+
+  String _isolate(String s) => _urdu ? '\u2068$s\u2069' : s;
+
+  String time(int minutes) => _isolate(
+    TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(this),
+  );
 
   String vehicleName(Object? type) => switch (type) {
     'pickup' => l10n.vehiclePickup,

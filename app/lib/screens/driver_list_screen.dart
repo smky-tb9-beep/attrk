@@ -260,19 +260,23 @@ class _DriverListScreenState extends State<DriverListScreen> {
       const Icon(Icons.place),
       const SizedBox(width: 8),
       Expanded(
+        flex: 2,
         child: Text(
           _chosenStop == null
               ? context.l10n.nearYou
               : context.l10n.nearStop(context.stopName(_chosenStop)),
         ),
       ),
-      Flexible(
-        child: TextButton(
-          onPressed: () => setState(() {
-            _from = null;
-            _locationFailed = false;
-          }),
-          child: Text(context.l10n.change),
+      Expanded(
+        child: Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: () => setState(() {
+              _from = null;
+              _locationFailed = false;
+            }),
+            child: Text(context.l10n.change),
+          ),
         ),
       ),
     ],
@@ -348,12 +352,12 @@ class DriverCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                [
+                context.joinFacts([
                   if (meters.isFinite)
                     context.l10n.distanceKm((meters / 1000).toStringAsFixed(1)),
                   ...context.serviceDetails(service),
                   if (driver.rating case final r?) '★ ${r.toStringAsFixed(1)}',
-                ].join(' · '),
+                ]),
               ),
             ],
           ),

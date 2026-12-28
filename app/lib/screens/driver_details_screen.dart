@@ -178,7 +178,7 @@ class DriverListing extends StatelessWidget {
         for (final s in driver.services)
           ListTile(
             leading: const Icon(Icons.check_circle_outline),
-            title: Text(context.serviceDetails(s).join(' · ')),
+            title: Text(context.joinFacts(context.serviceDetails(s))),
             subtitle: s.details['areas'] == null
                 ? null
                 : Text('${l10n.areasLabel}: ${s.details['areas']}'),
