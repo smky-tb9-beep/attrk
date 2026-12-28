@@ -1,0 +1,210 @@
+{
+  "@@locale": "en",
+  "appName": "Esan Ride",
+  "otherLanguage": "اردو",
+  "homeTitle": "What do you need?",
+  "homeSubtitle": "Find a driver in Attock and call directly",
+  "noServices": "No services are available right now",
+  "loadError": "Could not load. Check your internet.",
+  "retry": "Try again",
+  "driverMode": "I am a driver",
+  "adminMode": "Admin",
+  "liveNow": "Live now",
+  "updatedAgo": "updated {minutes} min ago",
+  "@updatedAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedJustNow": "updated just now",
+  "usuallyAt": "Usually at {stop}, {start} to {end}",
+  "@usuallyAt": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownStop": "unknown stop",
+  "distanceKm": "{km} km",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseStop": "Choose a stop near you",
+  "locationOff": "We could not find your location. Choose a stop instead.",
+  "nearStop": "Near {stop}",
+  "@nearStop": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "nearYou": "Near you",
+  "change": "Change",
+  "noDrivers": "No drivers found",
+  "clearFilters": "Clear filters",
+  "savedList": "No internet. Saved list from {time}",
+  "@savedList": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "showMap": "Map",
+  "showList": "List",
+  "seats": "{count} seats",
+  "@seats": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "capacity": "{kg} kg",
+  "@capacity": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "capacityFrom": "{kg} kg or more",
+  "@capacityFrom": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "covered": "Covered",
+  "openBody": "Open",
+  "helper": "Helper",
+  "helpersCount": "{count} helpers",
+  "@helpersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "helpersFrom": "{count}+ helpers",
+  "@helpersFrom": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "packing": "Packing",
+  "vehiclePickup": "Pickup",
+  "vehicleShehzore": "Shehzore",
+  "vehicleTruck": "Truck",
+  "sizeLabel": "Size",
+  "areasLabel": "Areas covered",
+  "plate": "Number plate",
+  "driverPhoto": "Driver photo",
+  "vehiclePhoto": "Vehicle photo",
+  "noRating": "No ratings yet",
+  "call": "Call",
+  "report": "Report a problem",
+  "demoCallTitle": "Demo only",
+  "demoCallBody": "In the real app, the phone dialer opens here.",
+  "cannotDial": "Could not open the dialer. Call this number:",
+  "ok": "OK",
+  "cancel": "Cancel",
+  "yes": "Yes",
+  "no": "No",
+  "gotRide": "Did you get the ride?",
+  "gotJob": "Did the job get done?",
+  "aboutDriver": "Your call to {name}",
+  "@aboutDriver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateDriver": "Rate the driver (optional)",
+  "starLabel": "{count} stars",
+  "@starLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "comment": "Comment (optional)",
+  "yourPhone": "Your phone number",
+  "phoneWhy": "Only the admin sees it, in case we need to check with you.",
+  "send": "Send",
+  "done": "Done",
+  "whatHappened": "What happened?",
+  "reportSent": "Thank you. The admin will check it.",
+  "required": "Required",
+  "invalidPhone": "Enter a mobile number like 0300 1234567",
+  "invalidPin": "PIN must be at least 6 digits",
+  "invalidNumber": "Enter a number",
+  "saveError": "Could not save. Try again.",
+  "available": "Available",
+  "busy": "Busy",
+  "visibleNow": "Customers can see you live",
+  "notLive": "Customers see only your usual stop",
+  "notVisible": "Not visible to customers. Check your internet.",
+  "myListing": "My listing",
+  "askAdmin": "To change anything, ask the admin.",
+  "demoLocation": "Demo: your stop is used as your location.",
+  "tabDrivers": "Drivers",
+  "tabStops": "Stops",
+  "tabServices": "Services",
+  "tabComplaints": "Complaints",
+  "addDriver": "Add driver",
+  "editDriver": "Edit driver",
+  "addStop": "Add stop",
+  "editStop": "Edit stop",
+  "statusLabel": "Status",
+  "statusPending": "Pending",
+  "statusApproved": "Approved",
+  "statusHidden": "Hidden",
+  "nameLabel": "Name",
+  "phoneLabel": "Phone",
+  "stopLabel": "Usual stop",
+  "startTime": "Starts",
+  "endTime": "Ends",
+  "servicesOffered": "Services offered",
+  "seatsLabel": "Number of seats",
+  "capacityLabel": "Capacity (kg)",
+  "helpersLabel": "Number of helpers",
+  "vehicleType": "Vehicle type",
+  "consentDate": "Signed consent date",
+  "notSigned": "Not signed yet",
+  "consentRequired": "Add the signed consent date before approving",
+  "chooseService": "Choose at least one service",
+  "takePhoto": "Take photo",
+  "cameraError": "Could not open the camera",
+  "setPin": "Set login PIN",
+  "pinLabel": "New PIN",
+  "pinSaved": "PIN saved",
+  "save": "Save",
+  "nameUrdu": "Name in Urdu",
+  "nameEnglish": "Name in English",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "useMyLocation": "Use my location",
+  "noComplaints": "No complaints",
+  "markResolved": "Mark resolved",
+  "resolved": "Resolved"
+}
