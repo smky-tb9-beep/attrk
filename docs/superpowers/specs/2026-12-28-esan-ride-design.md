@@ -46,7 +46,9 @@ A build setting chooses demo or Supabase. Demo builds show a permanent "DEMO" la
 
 ### Customer (opens by default)
 
-1. **Home:** the enabled services, language switch, and a link to driver/admin login.
+Bottom tabs: **Home**, **My calls** and **Profile** (language, driver and admin access).
+
+1. **Home:** the enabled services with their drawings, language switch, and a link to driver/admin login.
 2. **Driver list:** uses phone location, or a chosen stop if location is refused. Has a map view.
    - Order: live drivers first, then nearest. Offline drivers use their stop's position.
    - Labels: "Live now, updated X min ago" or "Usually at [stop], [timings]".
@@ -54,7 +56,9 @@ A build setting chooses demo or Supabase. Demo builds show a permanent "DEMO" la
    - Shifting filters: vehicle type, number of helpers, packing.
    - Refreshes on opening, on pull-down, and every 60 seconds while visible.
 3. **Driver details:** photos, plate, service details, rating, **Call** and **Report**.
-4. **Follow-up:** the next time the app opens at least 30 minutes after a call tap, it asks once, "Did you get the ride?" or "Did the job get done?". A rating is optional.
+   There is no booking button or fare estimate; it says to agree the fare by phone.
+4. **My calls:** the last 20 drivers called, saved only on this phone. A driver no longer listed cannot be called from here.
+5. **Follow-up:** the next time the app opens at least 30 minutes after a call tap, it asks once, "Did you get the ride?" or "Did the job get done?". A rating is optional.
 
 A phone number is asked for only with a rating or report. It is not verified, and the form says why it is needed.
 

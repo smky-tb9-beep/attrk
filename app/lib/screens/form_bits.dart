@@ -129,18 +129,26 @@ class DriverAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Badge(
-      isLabelVisible: live,
-      smallSize: 14,
-      backgroundColor: liveGreen,
-      alignment: AlignmentDirectional.bottomEnd,
-      child: CircleAvatar(
-        radius: 26,
-        backgroundColor: colors.primaryContainer,
-        foregroundImage: path == null ? null : FileImage(File(path!)),
-        onForegroundImageError: path == null ? null : (_, _) {},
-        child: Icon(Icons.person, color: colors.onPrimaryContainer),
-      ),
+    return Stack(
+      children: [
+        CircleAvatar(
+          radius: 26,
+          backgroundColor: colors.primaryContainer,
+          foregroundImage: path == null ? null : FileImage(File(path!)),
+          onForegroundImageError: path == null ? null : (_, _) {},
+          child: Icon(Icons.person, color: colors.onPrimaryContainer),
+        ),
+        if (live)
+          const PositionedDirectional(
+            end: 0,
+            bottom: 0,
+            child: CircleAvatar(
+              radius: 8,
+              backgroundColor: Colors.white,
+              child: CircleAvatar(radius: 6, backgroundColor: liveGreen),
+            ),
+          ),
+      ],
     );
   }
 }

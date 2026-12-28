@@ -866,12 +866,6 @@ abstract class AppLocalizations {
   /// **'Move a whole house or apartment'**
   String get aboutMoving;
 
-  /// No description provided for @goOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'Go online'**
-  String get goOnline;
-
   /// No description provided for @driverPitch.
   ///
   /// In en, this message translates to:

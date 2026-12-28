@@ -139,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           _header(context),
           const SizedBox(height: 20),
-          Text(l10n.hello, style: text.titleMedium),
+          Text(l10n.hello, style: text.bodyLarge),
           Text(l10n.homeTitle, style: text.headlineMedium),
           const SizedBox(height: 4),
           Text(l10n.homeSubtitle, style: text.bodyLarge),

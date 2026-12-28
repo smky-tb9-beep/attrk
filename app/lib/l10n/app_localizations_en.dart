@@ -422,9 +422,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutMoving => 'Move a whole house or apartment';
 
   @override
-  String get goOnline => 'Go online';
-
-  @override
   String get driverPitch => 'Let customers see you are available';
 
   @override

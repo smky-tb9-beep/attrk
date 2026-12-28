@@ -127,6 +127,21 @@ void main() {
     expect(find.textContaining('Book'), findsNothing);
   });
 
+  testWidgets('Urdu details keep "8 ft" in reading order', (tester) async {
+    useTallScreen(tester);
+    await pumpScreen(
+      tester,
+      DriverDetailsScreen(
+        repository: repo,
+        driver: await driver('d17'),
+        service: demoServices[2],
+        stops: const {},
+      ),
+      language: 'ur',
+    );
+    expect(find.text('\u20688 ft\u2069'), findsOneWidget);
+  });
+
   testWidgets('home, tabs and details fit 320 px at text scale 2', (
     tester,
   ) async {

@@ -420,9 +420,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get aboutMoving => 'پورے گھر یا فلیٹ کا سامان منتقل کریں';
 
   @override
-  String get goOnline => 'آن لائن ہوں';
-
-  @override
   String get driverPitch => 'گاہکوں کو بتائیں کہ آپ دستیاب ہیں';
 
   @override

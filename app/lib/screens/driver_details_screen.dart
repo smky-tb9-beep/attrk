@@ -216,7 +216,7 @@ class DriverListing extends StatelessWidget {
                     runSpacing: 8,
                     children: [
                       for (final d in context.serviceDetails(s))
-                        Chip(label: Text(d)),
+                        Chip(label: Text(context.joinFacts([d]))),
                     ],
                   ),
                   if (s.details['areas'] case final areas?)
