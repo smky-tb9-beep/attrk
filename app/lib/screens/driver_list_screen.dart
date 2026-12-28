@@ -8,6 +8,7 @@ import '../list_cache.dart';
 import '../location.dart';
 import '../models.dart';
 import '../repository.dart';
+import 'driver_details_screen.dart';
 import 'load_error.dart';
 
 class DriverListScreen extends StatefulWidget {
@@ -106,6 +107,17 @@ class _DriverListScreenState extends State<DriverListScreen> {
     _from = s.position;
   });
 
+  void _openDriver(Driver d) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => DriverDetailsScreen(
+        repository: widget.repository,
+        driver: d,
+        serviceCode: widget.service.code,
+        stops: _stops,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -165,6 +177,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
               service: d.service(code)!,
               stops: _stops,
               meters: driverDistance(d, _stops, from),
+              onTap: () => _openDriver(d),
             ),
         ],
       ),
@@ -231,11 +244,13 @@ class DriverCard extends StatelessWidget {
     required this.service,
     required this.stops,
     required this.meters,
+    required this.onTap,
   });
   final Driver driver;
   final DriverService service;
   final Map<String, Stop> stops;
   final double meters;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -245,6 +260,7 @@ class DriverCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(

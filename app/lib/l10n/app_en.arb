@@ -139,7 +139,7 @@
     }
   },
   "rateDriver": "Rate the driver (optional)",
-  "starLabel": "{count} stars",
+  "starLabel": "{count} out of 5",
   "@starLabel": {
     "placeholders": {
       "count": {

@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../call_flow.dart';
 import '../labels.dart';
 import '../models.dart';
 import '../repository.dart';
 import 'driver_list_screen.dart';
+import 'feedback_sheet.dart';
+import 'form_bits.dart';
 import 'load_error.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -20,6 +23,36 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  late final _calls = CallFlow(widget.repository);
+  late final AppLifecycleListener _lifecycle;
+  bool _asking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _askFollowUp);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _askFollowUp());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  Future<void> _askFollowUp() async {
+    if (_asking) return;
+    _asking = true;
+    final due = await _calls.takeDueFollowUp();
+    if (due != null && mounted) {
+      await showFormSheet<void>(
+        context,
+        FeedbackSheet(repository: widget.repository, followUp: due),
+      );
+    }
+    _asking = false;
+  }
+
   late Future<List<ServiceType>> _services = widget.repository.services();
 
   void _reload() => setState(() {
@@ -30,7 +63,9 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => screen));
     // The admin may have switched a service on or off.
-    if (mounted) _reload();
+    if (!mounted) return;
+    _reload();
+    await _askFollowUp();
   }
 
   @override

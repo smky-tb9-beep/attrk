@@ -201,7 +201,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String starLabel(String count) {
-    return '$count ستارے';
+    return '5 میں سے $count';
   }
 
   @override

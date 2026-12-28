@@ -437,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @starLabel.
   ///
   /// In en, this message translates to:
-  /// **'{count} stars'**
+  /// **'{count} out of 5'**
   String starLabel(String count);
 
   /// No description provided for @comment.
