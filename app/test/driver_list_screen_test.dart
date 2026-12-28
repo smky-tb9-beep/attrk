@@ -163,4 +163,22 @@ void main() {
     expect(find.byType(DriverCard), findsNWidgets(6));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('map button is hidden without MAPS_API_KEY', (tester) async {
+    await open(tester);
+    expect(find.byTooltip('Map'), findsNothing);
+  });
+
+  testWidgets('map button is shown when mapsEnabled is true', (tester) async {
+    await pumpScreen(
+      tester,
+      DriverListScreen(
+        repository: repo,
+        service: demoServices[0],
+        locate: () async => demoStops[0].position,
+        mapsEnabled: true,
+      ),
+    );
+    expect(find.byTooltip('Map'), findsOneWidget);
+  });
 }

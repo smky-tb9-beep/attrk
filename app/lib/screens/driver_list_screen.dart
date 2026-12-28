@@ -9,6 +9,7 @@ import '../location.dart';
 import '../models.dart';
 import '../repository.dart';
 import 'driver_details_screen.dart';
+import 'driver_map.dart';
 import 'load_error.dart';
 
 class DriverListScreen extends StatefulWidget {
@@ -17,10 +18,12 @@ class DriverListScreen extends StatefulWidget {
     required this.repository,
     required this.service,
     this.locate = currentPosition,
+    this.mapsEnabled = const String.fromEnvironment('MAPS_API_KEY') != '',
   });
   final Repository repository;
   final ServiceType service;
   final Future<GeoPoint?> Function() locate;
+  final bool mapsEnabled;
 
   @override
   State<DriverListScreen> createState() => _DriverListScreenState();
@@ -38,6 +41,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
   Stop? _chosenStop;
 
   DriverFilter _filter = const DriverFilter();
+  bool _showMap = false;
   late final Timer _timer;
 
   @override
@@ -121,7 +125,17 @@ class _DriverListScreenState extends State<DriverListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.serviceName(widget.service))),
+      appBar: AppBar(
+        title: Text(context.serviceName(widget.service)),
+        actions: [
+          if (widget.mapsEnabled && _from != null)
+            IconButton(
+              tooltip: _showMap ? context.l10n.showList : context.l10n.showMap,
+              onPressed: () => setState(() => _showMap = !_showMap),
+              icon: Icon(_showMap ? Icons.list : Icons.map),
+            ),
+        ],
+      ),
       body: _body(context),
     );
   }
@@ -144,6 +158,27 @@ class _DriverListScreenState extends State<DriverListScreen> {
       _stops,
       from,
     );
+    final filters = _Filters(
+      code: code,
+      filter: _filter,
+      onChanged: (f) => setState(() => _filter = f),
+    );
+    if (_showMap) {
+      return Column(
+        children: [
+          if (_savedAt case final at?) _savedNotice(context, at),
+          filters,
+          Expanded(
+            child: DriverMap(
+              drivers: shown,
+              stops: _stops,
+              center: from,
+              onTap: _openDriver,
+            ),
+          ),
+        ],
+      );
+    }
     return RefreshIndicator(
       onRefresh: _load,
       child: ListView(
@@ -152,11 +187,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
         children: [
           if (_savedAt case final at?) _savedNotice(context, at),
           _whereRow(context),
-          _Filters(
-            code: code,
-            filter: _filter,
-            onChanged: (f) => setState(() => _filter = f),
-          ),
+          filters,
           const SizedBox(height: 8),
           if (shown.isEmpty) ...[
             const SizedBox(height: 32),

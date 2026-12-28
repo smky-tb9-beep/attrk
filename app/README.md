@@ -1,17 +1,14 @@
-# esan_ride
+# Esan Ride
 
-A new Flutter project.
+Demo app for Attock: customers find rickshaw, loader and home-shifting drivers and call them. All data is made up and resets when the app restarts.
 
-## Getting Started
+```sh
+flutter run                                    # demo, without the map
+flutter run --dart-define=MAPS_API_KEY=<key>   # demo, with the map
+flutter analyze && flutter test
+flutter build apk --release
+```
 
-This project is a starting point for a Flutter application.
+Screens use only the `Repository` interface in `lib/repository.dart`. `main.dart` chooses the implementation.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+All wording is in `lib/l10n/app_ur.arb` and `lib/l10n/app_en.arb`. Run `flutter gen-l10n` after a change.
