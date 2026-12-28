@@ -1,4 +1,5 @@
 import 'package:esan_ride/demo_data.dart';
+import 'package:esan_ride/models.dart';
 import 'package:esan_ride/screens/driver_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,5 +80,18 @@ void main() {
     expect(find.textContaining('DEMO-001'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
     expect(find.byIcon(Icons.edit), findsNothing);
+  });
+
+  testWidgets('a hidden driver is not told that customers see him', (
+    tester,
+  ) async {
+    final own = (await repo.allDrivers()).firstWhere(
+      (d) => d.id == demoOwnDriverId,
+    );
+    await repo.saveDriver(own.copyWith(status: DriverStatus.hidden));
+    await open(tester);
+    await toggle(tester);
+    expect(find.text('Customers can see you live'), findsNothing);
+    expect(find.textContaining('not approved'), findsOneWidget);
   });
 }

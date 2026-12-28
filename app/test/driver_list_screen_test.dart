@@ -19,8 +19,10 @@ void main() {
     WidgetTester tester, {
     int service = 0,
     GeoPoint? at = const GeoPoint(33.7667, 72.3609),
+    String language = 'en',
   }) => pumpScreen(
     tester,
+    language: language,
     DriverListScreen(
       repository: repo,
       service: demoServices[service],
@@ -159,9 +161,11 @@ void main() {
         ],
       ),
     );
-    await open(tester, service: 1);
-    expect(find.byType(DriverCard), findsNWidgets(6));
-    expect(tester.takeException(), isNull);
+    for (final language in ['en', 'ur']) {
+      await open(tester, service: 1, language: language);
+      expect(find.byType(DriverCard), findsNWidgets(6));
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('map button is hidden without MAPS_API_KEY', (tester) async {
@@ -180,5 +184,60 @@ void main() {
       ),
     );
     expect(find.byTooltip('Map'), findsOneWidget);
+  });
+
+  testWidgets('a driver last heard from over 5 minutes ago is not live', (
+    tester,
+  ) async {
+    useTallScreen(tester);
+    repo = FlakyRepository(
+      clock: () => DateTime.now().subtract(const Duration(minutes: 10)),
+    );
+    expect((await repo.listDrivers()).any((d) => d.isLive), isTrue);
+    await open(tester);
+    expect(find.byType(DriverCard), findsWidgets);
+    expect(find.textContaining('Live now'), findsNothing);
+  });
+
+  testWidgets('reloads on app resume and on return from details', (
+    tester,
+  ) async {
+    useTallScreen(tester);
+    await open(tester);
+    expect(repo.loads, 1);
+    for (final s in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(s);
+    }
+    await tester.pumpAndSettle();
+    expect(repo.loads, 2);
+    await tester.tap(find.byType(DriverCard).first);
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(repo.loads, 3);
+  });
+
+  testWidgets('after changing to a stop, Near you uses GPS again', (
+    tester,
+  ) async {
+    useTallScreen(tester);
+    await open(tester);
+    await tester.tap(find.text('Change'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Railway Station'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Change'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Near you'));
+    await tester.pumpAndSettle();
+    expect(find.text('Near you'), findsOneWidget);
+    expect(find.byType(DriverCard), findsWidgets);
   });
 }

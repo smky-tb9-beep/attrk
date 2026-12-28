@@ -41,11 +41,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String updatedAgo(String minutes) {
-    return '$minutes منٹ پہلے';
+    return '$minutes منٹ پہلے اپڈیٹ ہوا';
   }
 
   @override
-  String get updatedJustNow => 'ابھی ابھی';
+  String get updatedJustNow => 'ابھی اپڈیٹ ہوا';
 
   @override
   String usuallyAt(String stop, String start, String end) {
@@ -230,7 +230,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get required => 'ضروری ہے';
 
   @override
-  String get invalidPhone => 'موبائل نمبر اس طرح لکھیں 0300 1234567';
+  String get invalidPhone => 'موبائل نمبر اس طرح لکھیں ⁦0300 1234567⁩';
 
   @override
   String get invalidPin => 'پن کم از کم 6 ہندسوں کا ہو';
@@ -380,11 +380,15 @@ class AppLocalizationsUr extends AppLocalizations {
   String get noComplaints => 'کوئی شکایت نہیں';
 
   @override
-  String get markResolved => 'حل شدہ';
+  String get markResolved => 'حل شدہ قرار دیں';
 
   @override
   String get resolved => 'حل ہو گئی';
 
   @override
   String get locationFailed => 'آپ کی لوکیشن نہیں ملی۔ دیکھیں کہ لوکیشن آن ہے۔';
+
+  @override
+  String get notApproved =>
+      'آپ کی معلومات ابھی منظور نہیں ہوئیں، اس لیے گاہک آپ کو نہیں دیکھ سکتے۔';
 }

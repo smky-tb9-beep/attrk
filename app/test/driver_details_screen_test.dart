@@ -2,7 +2,10 @@ import 'package:esan_ride/app.dart';
 import 'package:esan_ride/call_flow.dart';
 import 'package:esan_ride/demo_data.dart';
 import 'package:esan_ride/models.dart';
+import 'package:esan_ride/screens/driver_details_screen.dart';
 import 'package:esan_ride/screens/driver_list_screen.dart';
+import 'package:esan_ride/screens/report_sheet.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -102,5 +105,58 @@ void main() {
   testWidgets('shifting asks "Did the job get done?"', (tester) async {
     await startAfterCall(tester, shifting);
     expect(find.text('Did the job get done?'), findsOneWidget);
+  });
+
+  testWidgets('details stop saying Live now after 5 minutes', (tester) async {
+    useTallScreen(tester);
+    final driver = (await repo.listDrivers()).firstWhere((d) => d.isLive);
+    await pumpScreen(
+      tester,
+      DriverDetailsScreen(
+        repository: repo,
+        driver: driver.publicView(
+          livePosition: driver.livePosition,
+          lastSeen: DateTime.now().subtract(const Duration(minutes: 6)),
+        ),
+        serviceCode: rickshaw,
+        stops: const {},
+      ),
+    );
+    expect(find.textContaining('Live now'), findsNothing);
+    expect(find.textContaining('Usually at'), findsOneWidget);
+  });
+
+  testWidgets('Urdu: home, stop, list, details, call', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    useTallScreen(tester);
+    // Location is off on this phone, so the stop picker appears.
+    const channel = MethodChannel('flutter.baseflow.com/geolocator');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (_) async => false);
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    await tester.pumpWidget(EsanRideApp(repository: repo));
+    await tester.pumpAndSettle();
+    for (final text in ['رکشہ', 'فوارہ چوک', 'علی رضا', 'کال کریں']) {
+      await tester.tap(find.text(text));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('صرف ڈیمو'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('phone numbers read left to right in Urdu', (tester) async {
+    useTallScreen(tester);
+    await pumpScreen(
+      tester,
+      Scaffold(
+        body: ReportSheet(repository: repo, driverId: 'd2'),
+      ),
+      language: 'ur',
+    );
+    final phone = tester.widget<EditableText>(find.byType(EditableText).last);
+    expect(phone.textDirection, TextDirection.ltr);
+    await tester.tap(find.text('بھیجیں'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('\u20660300 1234567\u2069'), findsOneWidget);
   });
 }

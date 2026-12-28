@@ -52,6 +52,8 @@ class PhoneField extends StatelessWidget {
   Widget build(BuildContext context) => TextFormField(
     controller: controller,
     keyboardType: TextInputType.phone,
+    // Otherwise Urdu shows the digit groups in reverse order.
+    textDirection: TextDirection.ltr,
     decoration: InputDecoration(
       labelText: label,
       helperText: help,

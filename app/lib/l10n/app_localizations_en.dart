@@ -389,4 +389,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get locationFailed =>
       'Could not find your location. Check that location is on.';
+
+  @override
+  String get notApproved =>
+      'Your listing is not approved yet, so customers cannot see you.';
 }

@@ -207,5 +207,6 @@
   "noComplaints": "No complaints",
   "markResolved": "Mark resolved",
   "resolved": "Resolved",
-  "locationFailed": "Could not find your location. Check that location is on."
+  "locationFailed": "Could not find your location. Check that location is on.",
+  "notApproved": "Your listing is not approved yet, so customers cannot see you."
 }

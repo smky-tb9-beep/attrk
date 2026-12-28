@@ -10,6 +10,12 @@ bool isLive({
   required DateTime now,
 }) => available && lastSeen != null && now.difference(lastSeen) <= liveWindow;
 
+/// [d] as it should be shown at [now]: live status runs out on screen too.
+Driver asOf(Driver d, DateTime now) =>
+    isLive(available: d.isLive, lastSeen: d.lastSeen, now: now)
+    ? d
+    : d.publicView();
+
 double distanceMeters(GeoPoint a, GeoPoint b) =>
     Geolocator.distanceBetween(a.lat, a.lng, b.lat, b.lng);
 

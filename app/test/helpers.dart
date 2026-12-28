@@ -4,12 +4,16 @@ import 'package:esan_ride/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Shows [screen] in English with a Back route under it.
-Future<void> pumpScreen(WidgetTester tester, Widget screen) async {
+/// Shows [screen] with a Back route under it.
+Future<void> pumpScreen(
+  WidgetTester tester,
+  Widget screen, {
+  String language = 'en',
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       key: UniqueKey(), // Lets one test open several screens.
-      locale: const Locale('en'),
+      locale: Locale(language),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,

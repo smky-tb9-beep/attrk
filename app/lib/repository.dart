@@ -16,6 +16,9 @@ abstract interface class Repository {
   // Customer
   Future<List<ServiceType>> services({bool includeDisabled = false});
   Future<List<Stop>> stops();
+
+  /// `lastSeen` must be on the phone's clock: the server sends an age, not a
+  /// time, so a phone with the wrong time still shows live drivers.
   Future<List<Driver>> listDrivers();
   Future<String> logCall(String driverId, String serviceCode);
 

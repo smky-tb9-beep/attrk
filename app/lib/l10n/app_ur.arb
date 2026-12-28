@@ -10,8 +10,8 @@
   "driverMode": "میں ڈرائیور ہوں",
   "adminMode": "ایڈمن",
   "liveNow": "ابھی موجود",
-  "updatedAgo": "{minutes} منٹ پہلے",
-  "updatedJustNow": "ابھی ابھی",
+  "updatedAgo": "{minutes} منٹ پہلے اپڈیٹ ہوا",
+  "updatedJustNow": "ابھی اپڈیٹ ہوا",
   "usuallyAt": "عموماً {stop} پر، {start} سے {end}",
   "unknownStop": "نامعلوم اسٹاپ",
   "distanceKm": "{km} کلومیٹر",
@@ -65,7 +65,7 @@
   "whatHappened": "کیا ہوا؟",
   "reportSent": "شکریہ۔ ایڈمن اسے دیکھے گا۔",
   "required": "ضروری ہے",
-  "invalidPhone": "موبائل نمبر اس طرح لکھیں 0300 1234567",
+  "invalidPhone": "موبائل نمبر اس طرح لکھیں ⁦0300 1234567⁩",
   "invalidPin": "پن کم از کم 6 ہندسوں کا ہو",
   "invalidNumber": "نمبر لکھیں",
   "saveError": "محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔",
@@ -115,7 +115,8 @@
   "longitude": "طول بلد",
   "useMyLocation": "میری لوکیشن استعمال کریں",
   "noComplaints": "کوئی شکایت نہیں",
-  "markResolved": "حل شدہ",
+  "markResolved": "حل شدہ قرار دیں",
   "resolved": "حل ہو گئی",
-  "locationFailed": "آپ کی لوکیشن نہیں ملی۔ دیکھیں کہ لوکیشن آن ہے۔"
+  "locationFailed": "آپ کی لوکیشن نہیں ملی۔ دیکھیں کہ لوکیشن آن ہے۔",
+  "notApproved": "آپ کی معلومات ابھی منظور نہیں ہوئیں، اس لیے گاہک آپ کو نہیں دیکھ سکتے۔"
 }

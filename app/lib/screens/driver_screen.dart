@@ -110,7 +110,13 @@ class _DriverScreenState extends State<DriverScreen> {
             ),
             subtitle: _updateFailed
                 ? null
-                : Text(_available ? l10n.visibleNow : l10n.notLive),
+                : Text(
+                    driver.status != DriverStatus.approved
+                        ? l10n.notApproved
+                        : _available
+                        ? l10n.visibleNow
+                        : l10n.notLive,
+                  ),
           ),
         ),
         if (_updateFailed)

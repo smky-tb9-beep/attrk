@@ -43,12 +43,14 @@ class _DriverListScreenState extends State<DriverListScreen> {
   DriverFilter _filter = const DriverFilter();
   bool _showMap = false;
   late final Timer _timer;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
     _locate();
     _load();
+    _lifecycle = AppLifecycleListener(onResume: _load);
     _timer = Timer.periodic(const Duration(seconds: 60), (_) {
       final state = WidgetsBinding.instance.lifecycleState;
       final inFront = state == null || state == AppLifecycleState.resumed;
@@ -59,6 +61,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
   @override
   void dispose() {
     _timer.cancel();
+    _lifecycle.dispose();
     super.dispose();
   }
 
@@ -111,16 +114,19 @@ class _DriverListScreenState extends State<DriverListScreen> {
     _from = s.position;
   });
 
-  void _openDriver(Driver d) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => DriverDetailsScreen(
-        repository: widget.repository,
-        driver: d,
-        serviceCode: widget.service.code,
-        stops: _stops,
+  Future<void> _openDriver(Driver d) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DriverDetailsScreen(
+          repository: widget.repository,
+          driver: d,
+          serviceCode: widget.service.code,
+          stops: _stops,
+        ),
       ),
-    ),
-  );
+    );
+    if (mounted) await _load();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,10 +156,12 @@ class _DriverListScreenState extends State<DriverListScreen> {
     if (from == null) return _stopPicker(context);
 
     final code = widget.service.code;
+    final now = DateTime.now();
     final shown = sortDrivers(
       [
         for (final d in drivers)
-          if (d.service(code) case final s? when matchesFilter(s, _filter)) d,
+          if (d.service(code) case final s? when matchesFilter(s, _filter))
+            asOf(d, now),
       ],
       _stops,
       from,
@@ -223,6 +231,19 @@ class _DriverListScreenState extends State<DriverListScreen> {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 12),
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.my_location),
+          title: Text(context.l10n.nearYou),
+          onTap: () {
+            setState(() {
+              _locating = true;
+              _chosenStop = null;
+            });
+            _locate();
+          },
+        ),
+      ),
       for (final s in _stops.values)
         Card(
           child: ListTile(
@@ -245,12 +266,14 @@ class _DriverListScreenState extends State<DriverListScreen> {
               : context.l10n.nearStop(context.stopName(_chosenStop)),
         ),
       ),
-      TextButton(
-        onPressed: () => setState(() {
-          _from = null;
-          _locationFailed = false;
-        }),
-        child: Text(context.l10n.change),
+      Flexible(
+        child: TextButton(
+          onPressed: () => setState(() {
+            _from = null;
+            _locationFailed = false;
+          }),
+          child: Text(context.l10n.change),
+        ),
       ),
     ],
   );

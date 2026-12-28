@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../call_flow.dart';
+import '../driver_rules.dart';
 import '../labels.dart';
 import '../models.dart';
 import '../repository.dart';
@@ -27,6 +30,24 @@ class DriverDetailsScreen extends StatefulWidget {
 class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
   late final _calls = CallFlow(widget.repository);
   bool _calling = false;
+  late final Timer _timer;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    // Rebuilding is enough: asOf() drops a live status that has run out.
+    void refresh() => setState(() {});
+    _lifecycle = AppLifecycleListener(onResume: refresh);
+    _timer = Timer.periodic(const Duration(seconds: 60), (_) => refresh());
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   Future<void> _call() async {
     setState(() => _calling = true);
@@ -81,7 +102,10 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          DriverListing(driver: widget.driver, stops: widget.stops),
+          DriverListing(
+            driver: asOf(widget.driver, DateTime.now()),
+            stops: widget.stops,
+          ),
           const SizedBox(height: 16),
           TextButton.icon(
             onPressed: _report,

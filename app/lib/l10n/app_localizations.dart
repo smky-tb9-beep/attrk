@@ -805,6 +805,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not find your location. Check that location is on.'**
   String get locationFailed;
+
+  /// No description provided for @notApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your listing is not approved yet, so customers cannot see you.'**
+  String get notApproved;
 }
 
 class _AppLocalizationsDelegate
