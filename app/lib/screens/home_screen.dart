@@ -5,6 +5,7 @@ import '../labels.dart';
 import '../models.dart';
 import '../repository.dart';
 import 'driver_list_screen.dart';
+import 'driver_screen.dart';
 import 'feedback_sheet.dart';
 import 'form_bits.dart';
 import 'load_error.dart';
@@ -107,6 +108,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     DriverListScreen(repository: widget.repository, service: s),
                   ),
                 ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    _open(DriverScreen(repository: widget.repository)),
+                icon: const Icon(Icons.badge),
+                label: Text(l10n.driverMode),
+              ),
             ],
           );
         },
