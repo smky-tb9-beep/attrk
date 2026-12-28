@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../labels.dart';
 import '../models.dart';
 import '../repository.dart';
+import 'driver_list_screen.dart';
 import 'load_error.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -24,6 +25,13 @@ class _HomeScreenState extends State<HomeScreen> {
   void _reload() => setState(() {
     _services = widget.repository.services();
   });
+
+  Future<void> _open(Widget screen) async {
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => screen));
+    // The admin may have switched a service on or off.
+    if (mounted) _reload();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +65,13 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 20),
               if (services.isEmpty) Text(l10n.noServices),
               for (final s in services)
-                _ServiceCard(name: context.serviceName(s), code: s.code),
+                _ServiceCard(
+                  name: context.serviceName(s),
+                  code: s.code,
+                  onTap: () => _open(
+                    DriverListScreen(repository: widget.repository, service: s),
+                  ),
+                ),
             ],
           );
         },
@@ -67,8 +81,13 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _ServiceCard extends StatelessWidget {
-  const _ServiceCard({required this.name, required this.code});
+  const _ServiceCard({
+    required this.name,
+    required this.code,
+    required this.onTap,
+  });
   final String name, code;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +97,7 @@ class _ServiceCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
+        onTap: onTap,
         minTileHeight: 96,
         iconColor: colors.onPrimaryContainer,
         textColor: colors.onPrimaryContainer,
