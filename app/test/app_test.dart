@@ -36,7 +36,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await tester.tap(find.text('English'));
+    await tester.tap(find.text('اردو / EN'));
     await tester.pumpAndSettle();
     expect(find.text('Rickshaw'), findsOneWidget);
     expect(direction(tester), TextDirection.ltr);

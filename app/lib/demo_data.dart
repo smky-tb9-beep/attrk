@@ -61,6 +61,10 @@ List<Driver> demoDrivers() {
     consentDate: status == DriverStatus.approved ? DateTime(2026, 12) : null,
     services: services,
     rating: rating,
+    // A sample picture. Other services fall back to their drawing.
+    vehiclePhotoPath: services.first.code == rickshaw
+        ? 'assets/demo/rickshaw.jpg'
+        : null,
   );
 
   return [

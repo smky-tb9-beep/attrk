@@ -27,7 +27,7 @@ void main() {
     await tester.pumpWidget(EsanRideApp(repository: repo));
     await tester.pumpAndSettle();
     expect(find.text('Home shifting'), findsOneWidget);
-    await tap(tester, 'Admin');
+    await tap(tester, 'Admin access');
     await tap(tester, 'Services');
     await tap(tester, 'Home shifting');
     await tester.pageBack();

@@ -51,7 +51,7 @@ void main() {
     await openFirstDriver(tester);
     expect(find.textContaining('DEMO-002'), findsOneWidget);
     expect(find.text('3 seats'), findsOneWidget);
-    await tester.tap(find.text('Call'));
+    await tester.tap(find.text('Call driver'));
     await tester.pumpAndSettle();
     expect(find.text('Demo only'), findsOneWidget);
   });
@@ -118,7 +118,7 @@ void main() {
           livePosition: driver.livePosition,
           lastSeen: DateTime.now().subtract(const Duration(minutes: 6)),
         ),
-        serviceCode: rickshaw,
+        service: demoServices[0],
         stops: const {},
       ),
     );
@@ -136,7 +136,12 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
     await tester.pumpWidget(EsanRideApp(repository: repo));
     await tester.pumpAndSettle();
-    for (final text in ['رکشہ', 'فوارہ چوک', 'علی رضا', 'کال کریں']) {
+    for (final text in [
+      'رکشہ',
+      'فوارہ چوک',
+      'علی رضا',
+      'ڈرائیور کو کال کریں',
+    ]) {
       await tester.tap(find.text(text));
       await tester.pumpAndSettle();
     }

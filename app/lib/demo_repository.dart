@@ -91,6 +91,7 @@ class DemoRepository implements Repository {
       rating: ratings == null
           ? null
           : ratings.reduce((a, b) => a + b) / ratings.length,
+      ratingCount: ratings?.length ?? 0,
       livePosition: live ? p.position : null,
       lastSeen: live ? p.lastSeen : null,
     );

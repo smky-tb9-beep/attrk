@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherLanguage => 'اردو';
 
   @override
-  String get homeTitle => 'What do you need?';
+  String get homeTitle => 'What do you need today?';
 
   @override
   String get homeSubtitle => 'Find a driver in Attock and call directly';
@@ -160,7 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noRating => 'No ratings yet';
 
   @override
-  String get call => 'Call';
+  String get call => 'Call driver';
 
   @override
   String get report => 'Report a problem';
@@ -393,4 +393,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notApproved =>
       'Your listing is not approved yet, so customers cannot see you.';
+
+  @override
+  String get hello => 'Hello! 👋';
+
+  @override
+  String get cityName => 'Attock';
+
+  @override
+  String get languageSwitch => 'اردو / EN';
+
+  @override
+  String get badgeRide => '⚡ Quick ride';
+
+  @override
+  String get badgeCargo => '📦 Cargo & delivery';
+
+  @override
+  String get badgeMoving => '🏠 House moving';
+
+  @override
+  String get aboutRide => 'Fast, affordable local rides';
+
+  @override
+  String get aboutCargo => 'Carry goods and heavy items';
+
+  @override
+  String get aboutMoving => 'Move a whole house or apartment';
+
+  @override
+  String get goOnline => 'Go online';
+
+  @override
+  String get driverPitch => 'Let customers see you are available';
+
+  @override
+  String get adminAccess => 'Admin access';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCalls => 'My calls';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get noCalls => 'Drivers you call will appear here';
+
+  @override
+  String get noLongerListed => 'No longer listed';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String detailsTitle(String service) {
+    return '$service details';
+  }
+
+  @override
+  String vehicleNo(String plate) {
+    return 'Vehicle no: $plate';
+  }
+
+  @override
+  String ratingCount(String count) {
+    return '($count ratings)';
+  }
+
+  @override
+  String distanceAway(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get availableNow => 'Available now';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get fareNote => 'Agree the fare with the driver by phone';
 }

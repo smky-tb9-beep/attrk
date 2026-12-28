@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appName": "Esan Ride",
   "otherLanguage": "اردو",
-  "homeTitle": "What do you need?",
+  "homeTitle": "What do you need today?",
   "homeSubtitle": "Find a driver in Attock and call directly",
   "noServices": "No services are available right now",
   "loadError": "Could not load. Check your internet.",
@@ -119,7 +119,7 @@
   "driverPhoto": "Driver photo",
   "vehiclePhoto": "Vehicle photo",
   "noRating": "No ratings yet",
-  "call": "Call",
+  "call": "Call driver",
   "report": "Report a problem",
   "demoCallTitle": "Demo only",
   "demoCallBody": "In the real app, the phone dialer opens here.",
@@ -208,5 +208,58 @@
   "markResolved": "Mark resolved",
   "resolved": "Resolved",
   "locationFailed": "Could not find your location. Check that location is on.",
-  "notApproved": "Your listing is not approved yet, so customers cannot see you."
+  "notApproved": "Your listing is not approved yet, so customers cannot see you.",
+  "hello": "Hello! 👋",
+  "cityName": "Attock",
+  "languageSwitch": "اردو / EN",
+  "badgeRide": "⚡ Quick ride",
+  "badgeCargo": "📦 Cargo & delivery",
+  "badgeMoving": "🏠 House moving",
+  "aboutRide": "Fast, affordable local rides",
+  "aboutCargo": "Carry goods and heavy items",
+  "aboutMoving": "Move a whole house or apartment",
+  "goOnline": "Go online",
+  "driverPitch": "Let customers see you are available",
+  "adminAccess": "Admin access",
+  "navHome": "Home",
+  "navCalls": "My calls",
+  "navProfile": "Profile",
+  "noCalls": "Drivers you call will appear here",
+  "noLongerListed": "No longer listed",
+  "language": "Language",
+  "detailsTitle": "{service} details",
+  "@detailsTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleNo": "Vehicle no: {plate}",
+  "@vehicleNo": {
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingCount": "({count} ratings)",
+  "@ratingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceAway": "{km} km away",
+  "@distanceAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "availableNow": "Available now",
+  "offline": "Offline",
+  "fareNote": "Agree the fare with the driver by phone"
 }

@@ -10,6 +10,7 @@ import '../models.dart';
 import '../repository.dart';
 import 'driver_details_screen.dart';
 import 'driver_map.dart';
+import 'form_bits.dart';
 import 'load_error.dart';
 
 class DriverListScreen extends StatefulWidget {
@@ -120,8 +121,9 @@ class _DriverListScreenState extends State<DriverListScreen> {
         builder: (_) => DriverDetailsScreen(
           repository: widget.repository,
           driver: d,
-          serviceCode: widget.service.code,
+          service: widget.service,
           stops: _stops,
+          meters: driverDistance(d, _stops, _from!),
         ),
       ),
     );
@@ -315,50 +317,46 @@ class DriverCard extends StatelessWidget {
     final theme = Theme.of(context);
     final live = driver.isLive;
     return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      clipBehavior: Clip.antiAlias,
+      margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            spacing: 12,
             children: [
-              Text(driver.name, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    live ? Icons.sensors : Icons.schedule,
-                    size: 20,
-                    color: live
-                        ? theme.colorScheme.primary
-                        : theme.colorScheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
+              DriverAvatar(path: driver.photoPath, live: live),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4,
+                  children: [
+                    Text(driver.name, style: theme.textTheme.titleMedium),
+                    Text(
                       context.availability(driver, stops),
                       style: live
                           ? TextStyle(
                               color: theme.colorScheme.primary,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             )
                           : null,
                     ),
-                  ),
-                ],
+                    Text(
+                      context.joinFacts([
+                        if (meters.isFinite)
+                          context.l10n.distanceKm(
+                            (meters / 1000).toStringAsFixed(1),
+                          ),
+                        ...context.serviceDetails(service),
+                        if (driver.rating case final r?)
+                          '★ ${r.toStringAsFixed(1)}',
+                      ]),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                context.joinFacts([
-                  if (meters.isFinite)
-                    context.l10n.distanceKm((meters / 1000).toStringAsFixed(1)),
-                  ...context.serviceDetails(service),
-                  if (driver.rating case final r?) '★ ${r.toStringAsFixed(1)}',
-                ]),
-              ),
+              const Icon(Icons.chevron_right),
             ],
           ),
         ),

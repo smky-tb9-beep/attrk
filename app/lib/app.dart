@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
 import 'repository.dart';
 import 'screens/home_screen.dart';
+import 'theme.dart';
 
 class EsanRideApp extends StatefulWidget {
   const EsanRideApp({super.key, required this.repository});
@@ -46,16 +47,12 @@ class _EsanRideAppState extends State<EsanRideApp> {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B6B3A)),
-        inputDecorationTheme: const InputDecorationTheme(
-          border: OutlineInputBorder(),
-        ),
-      ),
+      theme: buildTheme(),
       builder: (context, child) => widget.repository.isDemo
           ? Banner(
               message: 'DEMO',
-              location: BannerLocation.bottomStart,
+              // The bottom corners belong to the tabs and the Call button.
+              location: BannerLocation.topEnd,
               child: child,
             )
           : child!,

@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
-  /// **'What do you need?'**
+  /// **'What do you need today?'**
   String get homeTitle;
 
   /// No description provided for @homeSubtitle.
@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @call.
   ///
   /// In en, this message translates to:
-  /// **'Call'**
+  /// **'Call driver'**
   String get call;
 
   /// No description provided for @report.
@@ -811,6 +811,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your listing is not approved yet, so customers cannot see you.'**
   String get notApproved;
+
+  /// No description provided for @hello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! 👋'**
+  String get hello;
+
+  /// No description provided for @cityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Attock'**
+  String get cityName;
+
+  /// No description provided for @languageSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'اردو / EN'**
+  String get languageSwitch;
+
+  /// No description provided for @badgeRide.
+  ///
+  /// In en, this message translates to:
+  /// **'⚡ Quick ride'**
+  String get badgeRide;
+
+  /// No description provided for @badgeCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'📦 Cargo & delivery'**
+  String get badgeCargo;
+
+  /// No description provided for @badgeMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'🏠 House moving'**
+  String get badgeMoving;
+
+  /// No description provided for @aboutRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast, affordable local rides'**
+  String get aboutRide;
+
+  /// No description provided for @aboutCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry goods and heavy items'**
+  String get aboutCargo;
+
+  /// No description provided for @aboutMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a whole house or apartment'**
+  String get aboutMoving;
+
+  /// No description provided for @goOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Go online'**
+  String get goOnline;
+
+  /// No description provided for @driverPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Let customers see you are available'**
+  String get driverPitch;
+
+  /// No description provided for @adminAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin access'**
+  String get adminAccess;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'My calls'**
+  String get navCalls;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @noCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers you call will appear here'**
+  String get noCalls;
+
+  /// No description provided for @noLongerListed.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer listed'**
+  String get noLongerListed;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @detailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{service} details'**
+  String detailsTitle(String service);
+
+  /// No description provided for @vehicleNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle no: {plate}'**
+  String vehicleNo(String plate);
+
+  /// No description provided for @ratingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'({count} ratings)'**
+  String ratingCount(String count);
+
+  /// No description provided for @distanceAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String distanceAway(String km);
+
+  /// No description provided for @availableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Available now'**
+  String get availableNow;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offline;
+
+  /// No description provided for @fareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree the fare with the driver by phone'**
+  String get fareNote;
 }
 
 class _AppLocalizationsDelegate

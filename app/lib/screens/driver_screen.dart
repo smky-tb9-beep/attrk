@@ -134,13 +134,13 @@ class _DriverScreenState extends State<DriverScreen> {
           ),
         const SizedBox(height: 16),
         Text(l10n.myListing, style: theme.textTheme.titleLarge),
-        ListTile(
-          leading: const Icon(Icons.person),
-          title: Text(driver.name),
-          subtitle: Text(driver.phone),
-        ),
+        const SizedBox(height: 12),
         // The switch above already shows live status.
-        DriverListing(driver: driver.publicView(), stops: _stops),
+        DriverListing(
+          driver: driver.publicView(),
+          stops: _stops,
+          title: driver.phone,
+        ),
         const SizedBox(height: 8),
         Text(l10n.askAdmin),
       ],

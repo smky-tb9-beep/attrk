@@ -16,7 +16,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get otherLanguage => 'English';
 
   @override
-  String get homeTitle => 'آپ کو کیا چاہیے؟';
+  String get homeTitle => 'آج آپ کو کیا چاہیے؟';
 
   @override
   String get homeSubtitle => 'اٹک میں ڈرائیور تلاش کریں اور براہ راست فون کریں';
@@ -159,7 +159,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get noRating => 'ابھی کوئی ریٹنگ نہیں';
 
   @override
-  String get call => 'کال کریں';
+  String get call => 'ڈرائیور کو کال کریں';
 
   @override
   String get report => 'شکایت کریں';
@@ -391,4 +391,87 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get notApproved =>
       'آپ کی معلومات ابھی منظور نہیں ہوئیں، اس لیے گاہک آپ کو نہیں دیکھ سکتے۔';
+
+  @override
+  String get hello => 'السلام علیکم! 👋';
+
+  @override
+  String get cityName => 'اٹک';
+
+  @override
+  String get languageSwitch => 'اردو / EN';
+
+  @override
+  String get badgeRide => '⚡ فوری سواری';
+
+  @override
+  String get badgeCargo => '📦 سامان کی ترسیل';
+
+  @override
+  String get badgeMoving => '🏠 گھر کی منتقلی';
+
+  @override
+  String get aboutRide => 'شہر میں تیز اور سستی سواری';
+
+  @override
+  String get aboutCargo => 'سامان اور بھاری چیزیں لے جائیں';
+
+  @override
+  String get aboutMoving => 'پورے گھر یا فلیٹ کا سامان منتقل کریں';
+
+  @override
+  String get goOnline => 'آن لائن ہوں';
+
+  @override
+  String get driverPitch => 'گاہکوں کو بتائیں کہ آپ دستیاب ہیں';
+
+  @override
+  String get adminAccess => 'ایڈمن پینل';
+
+  @override
+  String get navHome => 'ہوم';
+
+  @override
+  String get navCalls => 'میری کالز';
+
+  @override
+  String get navProfile => 'پروفائل';
+
+  @override
+  String get noCalls => 'جن ڈرائیوروں کو آپ کال کریں گے وہ یہاں نظر آئیں گے';
+
+  @override
+  String get noLongerListed => 'اب فہرست میں نہیں';
+
+  @override
+  String get language => 'زبان';
+
+  @override
+  String detailsTitle(String service) {
+    return '$service کی تفصیل';
+  }
+
+  @override
+  String vehicleNo(String plate) {
+    return 'گاڑی نمبر: $plate';
+  }
+
+  @override
+  String ratingCount(String count) {
+    return '($count ریٹنگز)';
+  }
+
+  @override
+  String distanceAway(String km) {
+    return '$km کلومیٹر دور';
+  }
+
+  @override
+  String get availableNow => 'ابھی دستیاب';
+
+  @override
+  String get offline => 'آف لائن';
+
+  @override
+  String get fareNote => 'کرایہ فون پر ڈرائیور سے طے کریں';
 }

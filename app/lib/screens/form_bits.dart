@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../driver_rules.dart';
 import '../labels.dart';
+import '../theme.dart';
 
 /// A bottom sheet that stays above the keyboard.
 Future<T?> showFormSheet<T>(BuildContext context, Widget child) =>
@@ -72,8 +73,14 @@ class ListingPhoto extends StatelessWidget {
     required this.path,
     required this.icon,
     required this.label,
+    this.art,
+    this.height = 130,
   });
   final String? path;
+
+  /// A drawing to show instead of [icon] when there is no photo.
+  final String? art;
+  final double height;
   final IconData icon;
   final String label;
 
@@ -81,26 +88,58 @@ class ListingPhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final empty = Center(
-      child: Icon(icon, size: 48, color: colors.onSurfaceVariant),
+      child: art == null
+          ? Icon(icon, size: 48, color: colors.onSurfaceVariant)
+          : Padding(
+              padding: const EdgeInsets.all(12),
+              child: Image.asset(art!),
+            ),
     );
     return Semantics(
       label: label,
       image: true,
       child: Container(
-        height: 130,
+        height: height,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: colors.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: path == null
             ? empty
-            : Image.file(
-                File(path!),
+            : Image(
+                image: path!.startsWith('assets/')
+                    ? AssetImage(path!)
+                    : FileImage(File(path!)) as ImageProvider,
                 fit: BoxFit.cover,
                 width: double.infinity,
                 errorBuilder: (_, _, _) => empty,
               ),
+      ),
+    );
+  }
+}
+
+/// A round driver photo. The green dot means live; text always says so too.
+class DriverAvatar extends StatelessWidget {
+  const DriverAvatar({super.key, required this.path, required this.live});
+  final String? path;
+  final bool live;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Badge(
+      isLabelVisible: live,
+      smallSize: 14,
+      backgroundColor: liveGreen,
+      alignment: AlignmentDirectional.bottomEnd,
+      child: CircleAvatar(
+        radius: 26,
+        backgroundColor: colors.primaryContainer,
+        foregroundImage: path == null ? null : FileImage(File(path!)),
+        onForegroundImageError: path == null ? null : (_, _) {},
+        child: Icon(Icons.person, color: colors.onPrimaryContainer),
       ),
     );
   }

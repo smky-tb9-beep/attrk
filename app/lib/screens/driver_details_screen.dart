@@ -3,25 +3,32 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../call_flow.dart';
+import '../call_history.dart';
 import '../driver_rules.dart';
 import '../labels.dart';
 import '../models.dart';
 import '../repository.dart';
+import '../theme.dart';
 import 'form_bits.dart';
 import 'report_sheet.dart';
+import 'service_look.dart';
 
 class DriverDetailsScreen extends StatefulWidget {
   const DriverDetailsScreen({
     super.key,
     required this.repository,
     required this.driver,
-    required this.serviceCode,
+    required this.service,
     required this.stops,
+    this.meters = double.infinity,
   });
   final Repository repository;
   final Driver driver;
-  final String serviceCode;
+  final ServiceType service;
   final Map<String, Stop> stops;
+
+  /// Infinite when the distance is unknown.
+  final double meters;
 
   @override
   State<DriverDetailsScreen> createState() => _DriverDetailsScreenState();
@@ -51,7 +58,8 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
 
   Future<void> _call() async {
     setState(() => _calling = true);
-    final result = await _calls.call(widget.driver, widget.serviceCode);
+    unawaited(CallHistory.add(widget.driver, widget.service));
+    final result = await _calls.call(widget.driver, widget.service.code);
     if (!mounted) return;
     if (result != CallResult.dialerOpened) {
       final l10n = context.l10n;
@@ -98,13 +106,18 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.driver.name)),
+      appBar: AppBar(
+        title: Text(l10n.detailsTitle(context.serviceName(widget.service))),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           DriverListing(
             driver: asOf(widget.driver, DateTime.now()),
             stops: widget.stops,
+            serviceCode: widget.service.code,
+            title: context.serviceName(widget.service),
+            meters: widget.meters,
           ),
           const SizedBox(height: 16),
           TextButton.icon(
@@ -132,58 +145,157 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
 
 /// Everything public about a driver. Also shown on the driver's own screen.
 class DriverListing extends StatelessWidget {
-  const DriverListing({super.key, required this.driver, required this.stops});
+  const DriverListing({
+    super.key,
+    required this.driver,
+    required this.stops,
+    required this.title,
+    this.serviceCode,
+    this.meters = double.infinity,
+  });
   final Driver driver;
   final Map<String, Stop> stops;
+  final String title;
+
+  /// Only this service is described. Null describes all of them.
+  final String? serviceCode;
+  final double meters;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final rating = driver.rating;
+    final text = Theme.of(context).textTheme;
+    final services = [
+      for (final s in driver.services)
+        if (serviceCode == null || s.code == serviceCode) s,
+    ];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
       children: [
-        Row(
-          spacing: 12,
-          children: [
-            Expanded(
-              child: ListingPhoto(
-                path: driver.photoPath,
-                icon: Icons.person,
-                label: l10n.driverPhoto,
-              ),
+        ListingPhoto(
+          path: driver.vehiclePhotoPath,
+          icon: Icons.local_shipping,
+          art: ServiceLook.of(services.firstOrNull?.code).art,
+          label: l10n.vehiclePhoto,
+          height: 220,
+        ),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(title, style: text.titleLarge),
+                    if (serviceCode != null) _LivePill(live: driver.isLive),
+                  ],
+                ),
+                Text(l10n.vehicleNo(driver.plate)),
+                _driverRow(context),
+                const Divider(height: 8),
+                if (driver.isLive)
+                  _fact(Icons.sensors, context.availability(driver, stops)),
+                _fact(
+                  Icons.schedule,
+                  context.availability(driver.publicView(), stops),
+                ),
+                if (meters.isFinite)
+                  _fact(
+                    Icons.near_me_outlined,
+                    l10n.distanceAway((meters / 1000).toStringAsFixed(1)),
+                  ),
+                for (final s in services) ...[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final d in context.serviceDetails(s))
+                        Chip(label: Text(d)),
+                    ],
+                  ),
+                  if (s.details['areas'] case final areas?)
+                    _fact(Icons.map_outlined, '${l10n.areasLabel}: $areas'),
+                ],
+                if (serviceCode != null)
+                  _fact(Icons.payments_outlined, l10n.fareNote),
+              ],
             ),
-            Expanded(
-              child: ListingPhoto(
-                path: driver.vehiclePhotoPath,
-                icon: Icons.local_shipping,
-                label: l10n.vehiclePhoto,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        ListTile(
-          leading: Icon(driver.isLive ? Icons.sensors : Icons.schedule),
-          title: Text(context.availability(driver, stops)),
-        ),
-        ListTile(
-          leading: const Icon(Icons.pin),
-          title: Text('${l10n.plate}: ${driver.plate}'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.star),
-          title: Text(rating?.toStringAsFixed(1) ?? l10n.noRating),
-        ),
-        for (final s in driver.services)
-          ListTile(
-            leading: const Icon(Icons.check_circle_outline),
-            title: Text(context.joinFacts(context.serviceDetails(s))),
-            subtitle: s.details['areas'] == null
-                ? null
-                : Text('${l10n.areasLabel}: ${s.details['areas']}'),
           ),
+        ),
       ],
+    );
+  }
+
+  Widget _driverRow(BuildContext context) {
+    final l10n = context.l10n;
+    final rating = driver.rating;
+    return Row(
+      spacing: 12,
+      children: [
+        DriverAvatar(path: driver.photoPath, live: driver.isLive),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(driver.name, style: Theme.of(context).textTheme.titleMedium),
+              if (rating == null)
+                Text(l10n.noRating)
+              else
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      const WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Icon(Icons.star, size: 18, color: starAmber),
+                      ),
+                      TextSpan(
+                        text:
+                            ' ${rating.toStringAsFixed(1)} '
+                            '${l10n.ratingCount('${driver.ratingCount}')}',
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _fact(IconData icon, String text) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 10,
+    children: [
+      Icon(icon, size: 20),
+      Expanded(child: Text(text)),
+    ],
+  );
+}
+
+class _LivePill extends StatelessWidget {
+  const _LivePill({required this.live});
+  final bool live;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: ShapeDecoration(
+        shape: const StadiumBorder(),
+        color: live ? colors.primaryContainer : colors.surfaceContainerHighest,
+      ),
+      child: Text(
+        live ? context.l10n.availableNow : context.l10n.offline,
+        style: Theme.of(context).textTheme.labelLarge,
+      ),
     );
   }
 }

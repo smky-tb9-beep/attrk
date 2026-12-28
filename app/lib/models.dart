@@ -70,6 +70,7 @@ class Driver {
     this.vehiclePhotoPath,
     this.consentDate,
     this.rating,
+    this.ratingCount = 0,
     this.isLive = false,
     this.livePosition,
     this.lastSeen,
@@ -84,6 +85,7 @@ class Driver {
   final DateTime? consentDate, lastSeen;
   final List<DriverService> services;
   final double? rating;
+  final int ratingCount;
   final bool isLive;
   final GeoPoint? livePosition;
 
@@ -104,6 +106,7 @@ class Driver {
     consentDate: consentDate,
     services: services,
     rating: rating,
+    ratingCount: ratingCount,
     isLive: isLive,
     livePosition: livePosition,
     lastSeen: lastSeen,
@@ -113,6 +116,7 @@ class Driver {
   Driver publicView({
     List<DriverService>? services,
     double? rating,
+    int? ratingCount,
     GeoPoint? livePosition,
     DateTime? lastSeen,
   }) => Driver(
@@ -128,6 +132,7 @@ class Driver {
     status: status,
     services: services ?? this.services,
     rating: rating ?? this.rating,
+    ratingCount: ratingCount ?? this.ratingCount,
     isLive: livePosition != null,
     livePosition: livePosition,
     lastSeen: lastSeen,
@@ -148,6 +153,7 @@ class Driver {
     'lastSeen': lastSeen?.toIso8601String(),
     'services': [for (final s in services) s.toJson()],
     'rating': rating,
+    'ratingCount': ratingCount,
     'isLive': isLive,
     'livePosition': livePosition?.toJson(),
   };
@@ -167,6 +173,7 @@ class Driver {
     lastSeen: _date(j['lastSeen']),
     services: [for (final s in j['services']) DriverService.fromJson(s)],
     rating: (j['rating'] as num?)?.toDouble(),
+    ratingCount: j['ratingCount'] ?? 0,
     isLive: j['isLive'],
     livePosition: j['livePosition'] == null
         ? null
