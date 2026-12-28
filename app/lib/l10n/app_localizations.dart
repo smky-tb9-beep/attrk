@@ -799,6 +799,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resolved'**
   String get resolved;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find your location. Check that location is on.'**
+  String get locationFailed;
 }
 
 class _AppLocalizationsDelegate

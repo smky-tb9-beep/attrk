@@ -4,6 +4,7 @@ import '../call_flow.dart';
 import '../labels.dart';
 import '../models.dart';
 import '../repository.dart';
+import 'admin_screen.dart';
 import 'driver_list_screen.dart';
 import 'driver_screen.dart';
 import 'feedback_sheet.dart';
@@ -114,6 +115,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     _open(DriverScreen(repository: widget.repository)),
                 icon: const Icon(Icons.badge),
                 label: Text(l10n.driverMode),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    _open(AdminScreen(repository: widget.repository)),
+                icon: const Icon(Icons.admin_panel_settings),
+                label: Text(l10n.adminMode),
               ),
             ],
           );

@@ -23,6 +23,20 @@ Future<T?> showFormSheet<T>(BuildContext context, Widget child) =>
       ),
     );
 
+void showMessage(BuildContext context, String text) =>
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+/// Checks the form and scrolls to the first problem.
+bool validateForm(GlobalKey<FormState> form) {
+  final invalid = form.currentState!.validateGranularly();
+  if (invalid.isEmpty) return true;
+  Scrollable.ensureVisible(invalid.first.context, alignment: 0.2);
+  return false;
+}
+
+String? requiredText(BuildContext context, String? v) =>
+    (v ?? '').trim().isEmpty ? context.l10n.required : null;
+
 class PhoneField extends StatelessWidget {
   const PhoneField({
     super.key,

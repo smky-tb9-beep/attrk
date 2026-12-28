@@ -206,5 +206,6 @@
   "useMyLocation": "Use my location",
   "noComplaints": "No complaints",
   "markResolved": "Mark resolved",
-  "resolved": "Resolved"
+  "resolved": "Resolved",
+  "locationFailed": "Could not find your location. Check that location is on."
 }

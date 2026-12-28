@@ -69,8 +69,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
       ReportSheet(repository: widget.repository, driverId: widget.driver.id),
     );
     if (sent == true && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.reportSent)));
+      showMessage(context, context.l10n.reportSent);
     }
   }
 

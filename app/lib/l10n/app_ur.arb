@@ -116,5 +116,6 @@
   "useMyLocation": "میری لوکیشن استعمال کریں",
   "noComplaints": "کوئی شکایت نہیں",
   "markResolved": "حل شدہ",
-  "resolved": "حل ہو گئی"
+  "resolved": "حل ہو گئی",
+  "locationFailed": "آپ کی لوکیشن نہیں ملی۔ دیکھیں کہ لوکیشن آن ہے۔"
 }

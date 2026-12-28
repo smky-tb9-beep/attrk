@@ -385,4 +385,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resolved => 'Resolved';
+
+  @override
+  String get locationFailed =>
+      'Could not find your location. Check that location is on.';
 }

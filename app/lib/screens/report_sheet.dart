@@ -66,7 +66,7 @@ class _ReportSheetState extends State<ReportSheet> {
             maxLines: 4,
             maxLength: 500,
             decoration: InputDecoration(labelText: l10n.whatHappened),
-            validator: (v) => (v ?? '').trim().isEmpty ? l10n.required : null,
+            validator: (v) => requiredText(context, v),
           ),
           PhoneField(
             controller: _phone,

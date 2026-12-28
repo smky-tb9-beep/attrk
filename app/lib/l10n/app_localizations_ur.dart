@@ -384,4 +384,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get resolved => 'حل ہو گئی';
+
+  @override
+  String get locationFailed => 'آپ کی لوکیشن نہیں ملی۔ دیکھیں کہ لوکیشن آن ہے۔';
 }
