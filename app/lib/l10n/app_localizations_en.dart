@@ -398,7 +398,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your listing is not approved yet, so customers cannot see you.';
 
   @override
-  String get hello => 'Hello! 👋';
+  String get hello => 'Hello!';
 
   @override
   String get cityName => 'Attock';
@@ -407,16 +407,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageSwitch => 'اردو / EN';
 
   @override
-  String get badgeRide => '⚡ Quick ride';
+  String get badgeRide => 'Quick ride';
 
   @override
-  String get badgeBike => '🏍️ Solo ride';
+  String get badgeBike => 'Solo ride';
 
   @override
-  String get badgeCargo => '📦 Cargo & delivery';
+  String get badgeCargo => 'Cargo & delivery';
 
   @override
-  String get badgeMoving => '🏠 House moving';
+  String get badgeMoving => 'House moving';
 
   @override
   String get aboutRide => 'Fast, affordable local rides';

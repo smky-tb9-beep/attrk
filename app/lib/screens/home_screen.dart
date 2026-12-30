@@ -139,7 +139,13 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           _header(context),
           const SizedBox(height: 20),
-          Text(l10n.hello, style: text.bodyLarge),
+          Row(
+            spacing: 8,
+            children: [
+              Flexible(child: Text(l10n.hello, style: text.bodyLarge)),
+              const Icon(Icons.waving_hand, size: 20, color: brandGreen),
+            ],
+          ),
           Text(l10n.homeTitle, style: text.headlineMedium),
           const SizedBox(height: 4),
           Text(l10n.homeSubtitle, style: text.bodyLarge),
@@ -310,7 +316,16 @@ class _ServiceCard extends StatelessWidget {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: Text(badge, style: text.labelMedium),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 6,
+                            children: [
+                              Icon(look.icon, size: 16, color: brandGreen),
+                              Flexible(
+                                child: Text(badge, style: text.labelMedium),
+                              ),
+                            ],
+                          ),
                         ),
                       Text(name, style: text.titleLarge),
                       if (about != null) Text(about),

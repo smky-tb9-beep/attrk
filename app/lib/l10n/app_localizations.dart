@@ -821,7 +821,7 @@ abstract class AppLocalizations {
   /// No description provided for @hello.
   ///
   /// In en, this message translates to:
-  /// **'Hello! 👋'**
+  /// **'Hello!'**
   String get hello;
 
   /// No description provided for @cityName.
@@ -839,25 +839,25 @@ abstract class AppLocalizations {
   /// No description provided for @badgeRide.
   ///
   /// In en, this message translates to:
-  /// **'⚡ Quick ride'**
+  /// **'Quick ride'**
   String get badgeRide;
 
   /// No description provided for @badgeBike.
   ///
   /// In en, this message translates to:
-  /// **'🏍️ Solo ride'**
+  /// **'Solo ride'**
   String get badgeBike;
 
   /// No description provided for @badgeCargo.
   ///
   /// In en, this message translates to:
-  /// **'📦 Cargo & delivery'**
+  /// **'Cargo & delivery'**
   String get badgeCargo;
 
   /// No description provided for @badgeMoving.
   ///
   /// In en, this message translates to:
-  /// **'🏠 House moving'**
+  /// **'House moving'**
   String get badgeMoving;
 
   /// No description provided for @aboutRide.

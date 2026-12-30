@@ -396,7 +396,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'آپ کی معلومات ابھی منظور نہیں ہوئیں، اس لیے گاہک آپ کو نہیں دیکھ سکتے۔';
 
   @override
-  String get hello => 'السلام علیکم! 👋';
+  String get hello => 'السلام علیکم!';
 
   @override
   String get cityName => 'اٹک';
@@ -405,16 +405,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get languageSwitch => 'اردو / EN';
 
   @override
-  String get badgeRide => '⚡ فوری سواری';
+  String get badgeRide => 'فوری سواری';
 
   @override
-  String get badgeBike => '🏍️ ایک سواری';
+  String get badgeBike => 'ایک سواری';
 
   @override
-  String get badgeCargo => '📦 سامان کی ترسیل';
+  String get badgeCargo => 'سامان کی ترسیل';
 
   @override
-  String get badgeMoving => '🏠 گھر کی منتقلی';
+  String get badgeMoving => 'گھر کی منتقلی';
 
   @override
   String get aboutRide => 'شہر میں تیز اور سستی سواری';

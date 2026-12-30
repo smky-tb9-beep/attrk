@@ -31,12 +31,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('home shows Bike; its details show the helmet and icon', (
+  testWidgets('home shows Bike; its details show the helmet and drawing', (
     tester,
   ) async {
+    final bikeArt = find.image(const AssetImage('assets/art/bike.png'));
     useTallScreen(tester);
     await start(tester);
     expect(find.text('Quick rides for one passenger'), findsOneWidget);
+    expect(bikeArt, findsOneWidget);
     expect(find.byIcon(Icons.two_wheeler), findsOneWidget);
     await pumpScreen(
       tester,
@@ -49,7 +51,7 @@ void main() {
     );
     expect(find.text('Bike details'), findsOneWidget);
     expect(find.text('Passenger helmet available'), findsOneWidget);
-    expect(find.byIcon(Icons.two_wheeler), findsOneWidget);
+    expect(bikeArt, findsOneWidget);
   });
 
   testWidgets('My calls is empty at first', (tester) async {
