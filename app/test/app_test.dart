@@ -28,6 +28,8 @@ void main() {
     expect(direction(tester), TextDirection.rtl);
     expect(find.text('رکشہ'), findsOneWidget);
     expect(find.text('بائیک'), findsOneWidget);
+    expect(find.text('کار'), findsOneWidget);
+    expect(find.text('سوزوکی بولان (کیری ڈبہ)'), findsOneWidget);
     expect(find.text('لوڈر رکشہ'), findsOneWidget);
     expect(find.text('گھر کی شفٹنگ'), findsOneWidget);
     expect(

@@ -29,6 +29,18 @@ enum ServiceLook {
     Color(0xFFE3F1D6),
     Icons.home,
   ),
+  carRide(
+    'assets/art/car.png',
+    Color(0xFFC9B8DE),
+    Color(0xFFEBDFF3),
+    Icons.directions_car,
+  ),
+  van(
+    'assets/art/bolan.png',
+    Color(0xFFEBC0A2),
+    Color(0xFFFDE3D3),
+    Icons.airport_shuttle,
+  ),
   plain(null, Color(0xFFD5E5DC), Color(0xFFEAF4EE), Icons.directions_car);
 
   const ServiceLook(this.art, this.border, this.tint, this.icon);
@@ -43,6 +55,8 @@ enum ServiceLook {
     bike => bikeRide,
     loader => cargo,
     shifting => moving,
+    car => carRide,
+    bolan => van,
     _ => plain,
   };
 
@@ -51,6 +65,8 @@ enum ServiceLook {
     bikeRide => l.badgeBike,
     cargo => l.badgeCargo,
     moving => l.badgeMoving,
+    carRide => l.badgeCar,
+    van => l.badgeBolan,
     plain => null,
   };
 
@@ -59,6 +75,8 @@ enum ServiceLook {
     bikeRide => l.aboutBike,
     cargo => l.aboutCargo,
     moving => l.aboutMoving,
+    carRide => l.aboutCar,
+    van => l.aboutBolan,
     plain => null,
   };
 }

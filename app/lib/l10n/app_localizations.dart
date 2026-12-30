@@ -860,6 +860,18 @@ abstract class AppLocalizations {
   /// **'House moving'**
   String get badgeMoving;
 
+  /// No description provided for @badgeCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Private ride'**
+  String get badgeCar;
+
+  /// No description provided for @badgeBolan.
+  ///
+  /// In en, this message translates to:
+  /// **'Family & cargo'**
+  String get badgeBolan;
+
   /// No description provided for @aboutRide.
   ///
   /// In en, this message translates to:
@@ -883,6 +895,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move a whole house or apartment'**
   String get aboutMoving;
+
+  /// No description provided for @aboutCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable private rides'**
+  String get aboutCar;
+
+  /// No description provided for @aboutBolan.
+  ///
+  /// In en, this message translates to:
+  /// **'Spacious family & cargo van'**
+  String get aboutBolan;
 
   /// No description provided for @driverPitch.
   ///

@@ -6,7 +6,7 @@
 
 ## 1. Goal
 
-A live phone directory with a map for Attock. Customers find a rickshaw, bike, loader rickshaw or home-shifting driver and call directly.
+A live phone directory with a map for Attock. Customers find a rickshaw, bike, loader rickshaw, home-shifting, car or Suzuki Bolan (Carry Daba) driver and call directly.
 
 **Success means:**
 
@@ -52,7 +52,7 @@ Bottom tabs: **Home**, **My calls** and **Profile** (language, driver and admin 
 2. **Driver list:** uses phone location, or a chosen stop if location is refused. Has a map view.
    - Order: live drivers first, then nearest. Offline drivers use their stop's position.
    - Labels: "Live now, updated X min ago" or "Usually at [stop], [timings]".
-   - Rickshaw and bike have no filters.
+   - Rickshaw, bike, car and Bolan have no filters.
    - Loader filters: load capacity, open/covered, helper.
    - Shifting filters: vehicle type, number of helpers, packing.
    - Refreshes on opening, on pull-down, and every 60 seconds while visible.
@@ -105,6 +105,7 @@ Service details:
 - Rickshaw: seats
 - Bike (passenger rides only, one passenger): helmet for the passenger
 - Loader: capacity in kg, open/covered, helper
+- Car and Suzuki Bolan: seats
 - Shifting: vehicle type, size, helpers, packing, areas covered
 
 ## 7. Security and privacy

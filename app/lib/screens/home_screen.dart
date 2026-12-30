@@ -155,6 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _ServiceCard(
               name: context.serviceName(s),
               look: ServiceLook.of(s.code),
+              compact: s != services.first,
               onTap: () => _open(
                 DriverListScreen(repository: widget.repository, service: s),
               ),
@@ -261,10 +262,14 @@ class _ServiceCard extends StatelessWidget {
   const _ServiceCard({
     required this.name,
     required this.look,
+    required this.compact,
     required this.onTap,
   });
   final String name;
   final ServiceLook look;
+
+  /// Every card but the first, so more services fit on the screen.
+  final bool compact;
   final VoidCallback onTap;
 
   @override
@@ -274,7 +279,7 @@ class _ServiceCard extends StatelessWidget {
     final badge = look.badge(l10n);
     final about = look.about(l10n);
     return Card(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: 10),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(color: look.border, width: 1.5),
@@ -290,7 +295,10 @@ class _ServiceCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: compact ? 8 : 12,
+            ),
             child: Row(
               spacing: 12,
               children: [
@@ -298,13 +306,17 @@ class _ServiceCard extends StatelessWidget {
                   flex: 2,
                   child: look.art == null
                       ? Icon(look.icon, size: 72, color: brandGreen)
-                      : Image.asset(look.art!, excludeFromSemantics: true),
+                      : Image.asset(
+                          look.art!,
+                          height: compact ? 80 : null,
+                          excludeFromSemantics: true,
+                        ),
                 ),
                 Expanded(
                   flex: 3,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 4,
+                    spacing: compact ? 2 : 4,
                     children: [
                       if (badge != null)
                         Container(
@@ -327,7 +339,10 @@ class _ServiceCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                      Text(name, style: text.titleLarge),
+                      Text(
+                        name,
+                        style: compact ? text.titleMedium : text.titleLarge,
+                      ),
                       if (about != null) Text(about),
                     ],
                   ),

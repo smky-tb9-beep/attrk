@@ -11,7 +11,9 @@ class GeoPoint {
 const rickshaw = 'rickshaw',
     bike = 'bike',
     loader = 'loader',
-    shifting = 'shifting';
+    shifting = 'shifting',
+    car = 'car',
+    bolan = 'bolan';
 const vehicleTypes = ['pickup', 'shehzore', 'truck'];
 
 class ServiceType {

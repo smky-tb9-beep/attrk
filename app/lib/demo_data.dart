@@ -7,6 +7,8 @@ const demoServices = [
   ServiceType(bike, 'بائیک', 'Bike'),
   ServiceType(loader, 'لوڈر رکشہ', 'Loader rickshaw'),
   ServiceType(shifting, 'گھر کی شفٹنگ', 'Home shifting'),
+  ServiceType(car, 'کار', 'Cars'),
+  ServiceType(bolan, 'سوزوکی بولان (کیری ڈبہ)', 'Suzuki Bolan (Carry Daba)'),
 ];
 
 const demoStops = [
@@ -23,11 +25,14 @@ const demoOwnDriverId = 'd1';
 /// Drivers who are live when the demo starts.
 const demoLiveIds = {
   'd2', 'd3', 'd5', 'd7', 'd9', 'd11', 'd13', 'd16', 'd17', //
-  'd20', 'd22',
+  'd20', 'd22', 'd24', 'd25', 'd27',
 };
 
 const _seats3 = DriverService(rickshaw, {'seats': 3});
 const _seats6 = DriverService(rickshaw, {'seats': 6});
+
+const _car4 = DriverService(car, {'seats': 4});
+const _bolan7 = DriverService(bolan, {'seats': 7});
 
 const _bikeHelmet = DriverService(bike, {'helmet': true});
 const _bike = DriverService(bike, {'helmet': false});
@@ -101,5 +106,11 @@ List<Driver> demoDrivers() {
     d(21, 'عثمان غنی', 's2', const [_bike], rating: 4.3),
     d(22, 'ارسلان خان', 's4', const [_bikeHelmet]),
     d(23, 'سفیان احمد', 's3', const [_bike], rating: 4.5),
+    d(24, 'کامران شاہ', 's1', const [_car4], rating: 4.7),
+    d(25, 'عدنان خان', 's5', const [_car4], rating: 4.4),
+    d(26, 'فرحان علی', 's2', const [_car4]),
+    d(27, 'اشفاق احمد', 's3', const [_bolan7], rating: 4.5),
+    d(28, 'منیر حسین', 's4', const [_bolan7], rating: 4.2),
+    d(29, 'گل زمان', 's2', const [_bolan7]),
   ];
 }

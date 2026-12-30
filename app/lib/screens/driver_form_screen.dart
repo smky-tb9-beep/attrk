@@ -376,7 +376,7 @@ class _DriverFormScreenState extends State<DriverFormScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: switch (code) {
-        rickshaw => [number('seats', l10n.seatsLabel)],
+        rickshaw || car || bolan => [number('seats', l10n.seatsLabel)],
         bike => [toggle('helmet', l10n.helmet)],
         loader => [
           number('capacityKg', l10n.capacityLabel),

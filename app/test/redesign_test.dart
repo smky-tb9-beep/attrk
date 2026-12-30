@@ -54,6 +54,30 @@ void main() {
     expect(bikeArt, findsOneWidget);
   });
 
+  testWidgets('home shows the car and Bolan; Bolan details', (tester) async {
+    useTallScreen(tester);
+    await start(tester);
+    for (final name in ['car', 'bolan']) {
+      expect(
+        find.image(AssetImage('assets/art/$name.png')),
+        findsOneWidget,
+        reason: name,
+      );
+    }
+    expect(find.text('Comfortable private rides'), findsOneWidget);
+    await pumpScreen(
+      tester,
+      DriverDetailsScreen(
+        repository: repo,
+        driver: await driver('d27'),
+        service: demoServices[5],
+        stops: const {},
+      ),
+    );
+    expect(find.text('Suzuki Bolan (Carry Daba) details'), findsOneWidget);
+    expect(find.text('7 seats'), findsOneWidget);
+  });
+
   testWidgets('My calls is empty at first', (tester) async {
     await openCalls(tester);
     expect(find.text('Drivers you call will appear here'), findsOneWidget);

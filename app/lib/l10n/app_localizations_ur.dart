@@ -417,6 +417,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get badgeMoving => 'گھر کی منتقلی';
 
   @override
+  String get badgeCar => 'پرائیویٹ سواری';
+
+  @override
+  String get badgeBolan => 'فیملی اور سامان';
+
+  @override
   String get aboutRide => 'شہر میں تیز اور سستی سواری';
 
   @override
@@ -427,6 +433,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutMoving => 'پورے گھر یا فلیٹ کا سامان منتقل کریں';
+
+  @override
+  String get aboutCar => 'آرام دہ پرائیویٹ سواری';
+
+  @override
+  String get aboutBolan => 'فیملی اور سامان کے لیے کھلی گاڑی';
 
   @override
   String get driverPitch => 'گاہکوں کو بتائیں کہ آپ دستیاب ہیں';

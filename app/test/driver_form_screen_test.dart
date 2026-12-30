@@ -99,6 +99,14 @@ void main() {
     expect(d.service(bike)!.details, {'helmet': true});
   });
 
+  testWidgets('car and Bolan each ask for seats', (tester) async {
+    await open(tester);
+    await tap(tester, 'Cars');
+    expect(field('Number of seats'), findsOneWidget);
+    await tap(tester, 'Suzuki Bolan (Carry Daba)');
+    expect(field('Number of seats'), findsNWidgets(2));
+  });
+
   testWidgets('form needs name, phone, plate, stop and a service', (
     tester,
   ) async {
@@ -107,7 +115,7 @@ void main() {
     expect(find.text('Required'), findsNWidgets(3));
     expect(find.textContaining('Enter a mobile number'), findsOneWidget);
     expect(find.text('Choose at least one service'), findsOneWidget);
-    expect((await repo.allDrivers()).length, 23);
+    expect((await repo.allDrivers()).length, 29);
   });
 
   testWidgets('editing keeps details, and hiding removes from the list', (

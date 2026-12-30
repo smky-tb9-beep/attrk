@@ -419,6 +419,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeMoving => 'House moving';
 
   @override
+  String get badgeCar => 'Private ride';
+
+  @override
+  String get badgeBolan => 'Family & cargo';
+
+  @override
   String get aboutRide => 'Fast, affordable local rides';
 
   @override
@@ -429,6 +435,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutMoving => 'Move a whole house or apartment';
+
+  @override
+  String get aboutCar => 'Comfortable private rides';
+
+  @override
+  String get aboutBolan => 'Spacious family & cargo van';
 
   @override
   String get driverPitch => 'Let customers see you are available';

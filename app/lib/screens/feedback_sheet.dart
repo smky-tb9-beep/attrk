@@ -62,7 +62,12 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    final ride = const {rickshaw, bike}.contains(widget.followUp.serviceCode);
+    final ride = const {
+      rickshaw,
+      bike,
+      car,
+      bolan,
+    }.contains(widget.followUp.serviceCode);
     return Form(
       key: _form,
       child: Column(
