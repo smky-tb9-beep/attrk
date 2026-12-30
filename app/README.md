@@ -1,6 +1,6 @@
 # Esan Ride
 
-Demo app for Attock: customers find rickshaw, loader and home-shifting drivers and call them. All data is made up and resets when the app restarts.
+Demo app for Attock: customers find rickshaw, bike, loader and home-shifting drivers and call them. All data is made up and resets when the app restarts.
 
 ```sh
 flutter run                                    # demo, without the map

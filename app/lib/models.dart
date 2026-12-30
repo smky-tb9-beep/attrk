@@ -8,7 +8,10 @@ class GeoPoint {
 }
 
 /// Known service codes. The list itself is data, so more can be added later.
-const rickshaw = 'rickshaw', loader = 'loader', shifting = 'shifting';
+const rickshaw = 'rickshaw',
+    bike = 'bike',
+    loader = 'loader',
+    shifting = 'shifting';
 const vehicleTypes = ['pickup', 'shehzore', 'truck'];
 
 class ServiceType {
@@ -41,7 +44,7 @@ class Stop {
       Stop(j['id'], j['nameUr'], j['nameEn'], GeoPoint.fromJson(j['position']));
 }
 
-/// Detail keys: `seats`; `capacityKg`, `covered`, `helper`;
+/// Detail keys: `seats`; `helmet`; `capacityKg`, `covered`, `helper`;
 /// `vehicleType`, `size`, `helpers`, `packing`, `areas`.
 class DriverService {
   const DriverService(this.code, this.details);

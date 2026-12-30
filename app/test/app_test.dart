@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers.dart';
+
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -21,9 +23,11 @@ void main() {
   testWidgets('starts in Urdu, right to left, with DEMO label and services', (
     tester,
   ) async {
+    useTallScreen(tester);
     await start(tester);
     expect(direction(tester), TextDirection.rtl);
     expect(find.text('رکشہ'), findsOneWidget);
+    expect(find.text('بائیک'), findsOneWidget);
     expect(find.text('لوڈر رکشہ'), findsOneWidget);
     expect(find.text('گھر کی شفٹنگ'), findsOneWidget);
     expect(

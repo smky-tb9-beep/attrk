@@ -82,6 +82,23 @@ void main() {
     expect(field('Capacity (kg)'), findsNothing);
   });
 
+  testWidgets('a bike rider is saved with the helmet choice', (tester) async {
+    await open(tester);
+    await tester.enterText(field('Name'), 'Test Rider');
+    await tester.enterText(field('Phone'), '0300 1234567');
+    await tester.enterText(field('Number plate'), 'DEMO-201');
+    await tap(tester, 'Usual stop');
+    await tap(tester, 'Civil Bazaar');
+    await tap(tester, 'Bike');
+    expect(field('Number of seats'), findsNothing);
+    await tap(tester, 'Passenger helmet available');
+    await tap(tester, 'Save');
+    final d = (await repo.allDrivers()).singleWhere(
+      (d) => d.name == 'Test Rider',
+    );
+    expect(d.service(bike)!.details, {'helmet': true});
+  });
+
   testWidgets('form needs name, phone, plate, stop and a service', (
     tester,
   ) async {
@@ -90,7 +107,7 @@ void main() {
     expect(find.text('Required'), findsNWidgets(3));
     expect(find.textContaining('Enter a mobile number'), findsOneWidget);
     expect(find.text('Choose at least one service'), findsOneWidget);
-    expect((await repo.allDrivers()).length, 19);
+    expect((await repo.allDrivers()).length, 23);
   });
 
   testWidgets('editing keeps details, and hiding removes from the list', (

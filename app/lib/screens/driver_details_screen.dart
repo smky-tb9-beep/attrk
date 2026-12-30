@@ -169,14 +169,15 @@ class DriverListing extends StatelessWidget {
       for (final s in driver.services)
         if (serviceCode == null || s.code == serviceCode) s,
     ];
+    final look = ServiceLook.of(services.firstOrNull?.code);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 16,
       children: [
         ListingPhoto(
           path: driver.vehiclePhotoPath,
-          icon: Icons.local_shipping,
-          art: ServiceLook.of(services.firstOrNull?.code).art,
+          icon: look.icon,
+          art: look.art,
           label: l10n.vehiclePhoto,
           height: 220,
         ),

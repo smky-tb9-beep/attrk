@@ -90,6 +90,7 @@
       }
     }
   },
+  "helmet": "Passenger helmet available",
   "covered": "Covered",
   "openBody": "Open",
   "helper": "Helper",
@@ -213,9 +214,11 @@
   "cityName": "Attock",
   "languageSwitch": "اردو / EN",
   "badgeRide": "⚡ Quick ride",
+  "badgeBike": "🏍️ Solo ride",
   "badgeCargo": "📦 Cargo & delivery",
   "badgeMoving": "🏠 House moving",
   "aboutRide": "Fast, affordable local rides",
+  "aboutBike": "Quick rides for one passenger",
   "aboutCargo": "Carry goods and heavy items",
   "aboutMoving": "Move a whole house or apartment",
   "driverPitch": "Let customers see you are available",

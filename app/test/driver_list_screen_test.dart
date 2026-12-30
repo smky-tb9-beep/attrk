@@ -69,23 +69,30 @@ void main() {
     expect(find.textContaining('could not find your location'), findsOneWidget);
   });
 
-  testWidgets('loader and shifting show their filters; rickshaw none', (
-    tester,
-  ) async {
-    useTallScreen(tester);
-    await open(tester);
-    expect(find.byType(FilterChip), findsNothing);
-    await open(tester, service: 1);
-    expect(find.widgetWithText(FilterChip, '1000 kg or more'), findsOneWidget);
-    expect(find.widgetWithText(FilterChip, 'Covered'), findsOneWidget);
-    await open(tester, service: 2);
-    expect(find.widgetWithText(FilterChip, 'Truck'), findsOneWidget);
-    expect(find.widgetWithText(FilterChip, 'Packing'), findsOneWidget);
-  });
+  testWidgets(
+    'loader and shifting show their filters; rickshaw and bike none',
+    (tester) async {
+      useTallScreen(tester);
+      await open(tester);
+      expect(find.byType(FilterChip), findsNothing);
+      await open(tester, service: 1);
+      expect(find.byType(DriverCard), findsNWidgets(4));
+      expect(find.byType(FilterChip), findsNothing);
+      await open(tester, service: 2);
+      expect(
+        find.widgetWithText(FilterChip, '1000 kg or more'),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(FilterChip, 'Covered'), findsOneWidget);
+      await open(tester, service: 3);
+      expect(find.widgetWithText(FilterChip, 'Truck'), findsOneWidget);
+      expect(find.widgetWithText(FilterChip, 'Packing'), findsOneWidget);
+    },
+  );
 
   testWidgets('no match shows a message and Clear filters', (tester) async {
     useTallScreen(tester);
-    await open(tester, service: 2);
+    await open(tester, service: 3);
     expect(find.byType(DriverCard), findsNWidgets(3));
     await tester.tap(find.widgetWithText(FilterChip, 'Pickup'));
     await tester.pumpAndSettle();
@@ -162,7 +169,7 @@ void main() {
       ),
     );
     for (final language in ['en', 'ur']) {
-      await open(tester, service: 1, language: language);
+      await open(tester, service: 2, language: language);
       expect(find.byType(DriverCard), findsNWidgets(6));
       expect(tester.takeException(), isNull);
     }
@@ -243,7 +250,7 @@ void main() {
 
   testWidgets('Urdu keeps sizes and times in reading order', (tester) async {
     useTallScreen(tester);
-    await open(tester, service: 2, language: 'ur');
+    await open(tester, service: 3, language: 'ur');
     // Each part is isolated, so "8 ft" and "2 helpers" cannot mix.
     expect(find.textContaining('\u20688 ft\u2069'), findsOneWidget);
     expect(find.textContaining('\u20688:00 AM\u2069'), findsOneWidget);

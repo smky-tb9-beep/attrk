@@ -31,6 +31,27 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('home shows Bike; its details show the helmet and icon', (
+    tester,
+  ) async {
+    useTallScreen(tester);
+    await start(tester);
+    expect(find.text('Quick rides for one passenger'), findsOneWidget);
+    expect(find.byIcon(Icons.two_wheeler), findsOneWidget);
+    await pumpScreen(
+      tester,
+      DriverDetailsScreen(
+        repository: repo,
+        driver: await driver('d20'),
+        service: demoServices[1],
+        stops: const {},
+      ),
+    );
+    expect(find.text('Bike details'), findsOneWidget);
+    expect(find.text('Passenger helmet available'), findsOneWidget);
+    expect(find.byIcon(Icons.two_wheeler), findsOneWidget);
+  });
+
   testWidgets('My calls is empty at first', (tester) async {
     await openCalls(tester);
     expect(find.text('Drivers you call will appear here'), findsOneWidget);
@@ -134,7 +155,7 @@ void main() {
       DriverDetailsScreen(
         repository: repo,
         driver: await driver('d17'),
-        service: demoServices[2],
+        service: demoServices[3],
         stops: const {},
       ),
       language: 'ur',
@@ -148,7 +169,7 @@ void main() {
     useTallScreen(tester, width: 320);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await CallHistory.add(await driver('d16'), demoServices[2]);
+    await CallHistory.add(await driver('d16'), demoServices[3]);
     for (final language in ['en', 'ur']) {
       SharedPreferences.setMockInitialValues({
         'language': language,
@@ -169,7 +190,7 @@ void main() {
         DriverDetailsScreen(
           repository: repo,
           driver: await driver('d16'),
-          service: demoServices[2],
+          service: demoServices[3],
           stops: {for (final s in demoStops) s.id: s},
           meters: 420,
         ),

@@ -111,6 +111,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get helmet => 'Passenger helmet available';
+
+  @override
   String get covered => 'Covered';
 
   @override
@@ -407,6 +410,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeRide => '⚡ Quick ride';
 
   @override
+  String get badgeBike => '🏍️ Solo ride';
+
+  @override
   String get badgeCargo => '📦 Cargo & delivery';
 
   @override
@@ -414,6 +420,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutRide => 'Fast, affordable local rides';
+
+  @override
+  String get aboutBike => 'Quick rides for one passenger';
 
   @override
   String get aboutCargo => 'Carry goods and heavy items';

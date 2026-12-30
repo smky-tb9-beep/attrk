@@ -161,7 +161,11 @@ void main() {
 
   test('disabling a service hides it except from includeDisabled', () async {
     await repo.setServiceEnabled(loader, false);
-    expect((await repo.services()).map((s) => s.code), [rickshaw, shifting]);
+    expect((await repo.services()).map((s) => s.code), [
+      rickshaw,
+      bike,
+      shifting,
+    ]);
     final all = await repo.services(includeDisabled: true);
     expect(all.firstWhere((s) => s.code == loader).enabled, isFalse);
   });
@@ -197,8 +201,9 @@ void main() {
     final listed = await repo.listDrivers();
     int count(String c) => listed.where((d) => d.service(c) != null).length;
     expect((await repo.stops()).length, 5);
-    expect(listed.length, 18);
+    expect(listed.length, 22);
     expect(count(rickshaw), greaterThanOrEqualTo(10));
+    expect(count(bike), 4);
     expect(count(loader), greaterThanOrEqualTo(5));
     expect(count(shifting), greaterThanOrEqualTo(3));
     expect(listed.any((d) => d.services.length > 1), isTrue);

@@ -110,6 +110,9 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get helmet => 'سواری کے لیے ہیلمٹ دستیاب';
+
+  @override
   String get covered => 'بند باڈی';
 
   @override
@@ -405,6 +408,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get badgeRide => '⚡ فوری سواری';
 
   @override
+  String get badgeBike => '🏍️ ایک سواری';
+
+  @override
   String get badgeCargo => '📦 سامان کی ترسیل';
 
   @override
@@ -412,6 +418,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutRide => 'شہر میں تیز اور سستی سواری';
+
+  @override
+  String get aboutBike => 'ایک مسافر کے لیے تیز سواری';
 
   @override
   String get aboutCargo => 'سامان اور بھاری چیزیں لے جائیں';

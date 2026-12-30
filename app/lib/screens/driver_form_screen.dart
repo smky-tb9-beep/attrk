@@ -79,6 +79,7 @@ class _DriverFormScreenState extends State<DriverFormScreen> {
   Map<String, dynamic> _detailsOf(String code) => _details.putIfAbsent(
     code,
     () => switch (code) {
+      bike => {'helmet': false},
       loader => {'covered': false, 'helper': false},
       shifting => {'vehicleType': vehicleTypes.first, 'packing': false},
       _ => {},
@@ -376,6 +377,7 @@ class _DriverFormScreenState extends State<DriverFormScreen> {
       spacing: 12,
       children: switch (code) {
         rickshaw => [number('seats', l10n.seatsLabel)],
+        bike => [toggle('helmet', l10n.helmet)],
         loader => [
           number('capacityKg', l10n.capacityLabel),
           toggle('covered', l10n.covered),

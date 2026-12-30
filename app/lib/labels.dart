@@ -33,6 +33,7 @@ extension Labels on BuildContext {
     final d = s.details;
     return [
       if (d['seats'] != null) l10n.seats('${d['seats']}'),
+      if (d['helmet'] == true) l10n.helmet,
       if (d['capacityKg'] != null) l10n.capacity('${d['capacityKg']}'),
       if (d['covered'] != null) d['covered'] ? l10n.covered : l10n.openBody,
       if (d['helper'] == true) l10n.helper,

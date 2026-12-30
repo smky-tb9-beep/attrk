@@ -102,6 +102,11 @@ void main() {
     expect(find.text('Did you get the ride?'), findsNothing);
   });
 
+  testWidgets('bike asks "Did you get the ride?"', (tester) async {
+    await startAfterCall(tester, bike);
+    expect(find.text('Did you get the ride?'), findsOneWidget);
+  });
+
   testWidgets('shifting asks "Did the job get done?"', (tester) async {
     await startAfterCall(tester, shifting);
     expect(find.text('Did the job get done?'), findsOneWidget);

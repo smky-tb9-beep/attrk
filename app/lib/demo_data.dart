@@ -4,6 +4,7 @@ import 'models.dart';
 
 const demoServices = [
   ServiceType(rickshaw, 'رکشہ', 'Rickshaw'),
+  ServiceType(bike, 'بائیک', 'Bike'),
   ServiceType(loader, 'لوڈر رکشہ', 'Loader rickshaw'),
   ServiceType(shifting, 'گھر کی شفٹنگ', 'Home shifting'),
 ];
@@ -20,10 +21,16 @@ const demoStops = [
 const demoOwnDriverId = 'd1';
 
 /// Drivers who are live when the demo starts.
-const demoLiveIds = {'d2', 'd3', 'd5', 'd7', 'd9', 'd11', 'd13', 'd16', 'd17'};
+const demoLiveIds = {
+  'd2', 'd3', 'd5', 'd7', 'd9', 'd11', 'd13', 'd16', 'd17', //
+  'd20', 'd22',
+};
 
 const _seats3 = DriverService(rickshaw, {'seats': 3});
 const _seats6 = DriverService(rickshaw, {'seats': 6});
+
+const _bikeHelmet = DriverService(bike, {'helmet': true});
+const _bike = DriverService(bike, {'helmet': false});
 
 DriverService _load(int kg, {bool covered = false, bool helper = false}) =>
     DriverService(loader, {
@@ -90,5 +97,9 @@ List<Driver> demoDrivers() {
     d(17, 'زاہد خان', 's4', [_shift('pickup', '8 ft', 2, false)], rating: 4.2),
     d(18, 'سلیم اختر', 's2', [_shift('truck', '18 ft', 4, true)]),
     d(19, 'نوید انجم', 's5', const [_seats3], status: DriverStatus.pending),
+    d(20, 'حمزہ علی', 's1', const [_bikeHelmet], rating: 4.6),
+    d(21, 'عثمان غنی', 's2', const [_bike], rating: 4.3),
+    d(22, 'ارسلان خان', 's4', const [_bikeHelmet]),
+    d(23, 'سفیان احمد', 's3', const [_bike], rating: 4.5),
   ];
 }

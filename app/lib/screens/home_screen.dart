@@ -291,7 +291,7 @@ class _ServiceCard extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: look.art == null
-                      ? const Icon(Icons.directions_car, size: 48)
+                      ? Icon(look.icon, size: 72, color: brandGreen)
                       : Image.asset(look.art!, excludeFromSemantics: true),
                 ),
                 Expanded(

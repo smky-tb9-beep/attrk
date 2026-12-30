@@ -266,6 +266,12 @@ abstract class AppLocalizations {
   /// **'{kg} kg or more'**
   String capacityFrom(String kg);
 
+  /// No description provided for @helmet.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger helmet available'**
+  String get helmet;
+
   /// No description provided for @covered.
   ///
   /// In en, this message translates to:
@@ -836,6 +842,12 @@ abstract class AppLocalizations {
   /// **'⚡ Quick ride'**
   String get badgeRide;
 
+  /// No description provided for @badgeBike.
+  ///
+  /// In en, this message translates to:
+  /// **'🏍️ Solo ride'**
+  String get badgeBike;
+
   /// No description provided for @badgeCargo.
   ///
   /// In en, this message translates to:
@@ -853,6 +865,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fast, affordable local rides'**
   String get aboutRide;
+
+  /// No description provided for @aboutBike.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick rides for one passenger'**
+  String get aboutBike;
 
   /// No description provided for @aboutCargo.
   ///
